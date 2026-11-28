@@ -1,0 +1,38 @@
+import type { SubmitEvent } from "react"
+
+export default function FormLoginComponent({
+                                               setEmail,
+                                               setPassword,
+                                               email,
+                                               password
+                                           }: {
+    setEmail: (text: string) => void,
+    setPassword: (text: string) => void,
+    email: string,
+    password: string
+}) {
+
+    const LoginSubmit = (e: SubmitEvent<HTMLFormElement>) => {
+        e.preventDefault()
+
+        console.log(password, email)
+    }
+    return (
+        <form method="post" onSubmit={(e) => LoginSubmit(e)}>
+            <div className="flex flex-col gap-3 w-[28vw]">
+                <div className="flex flex-col gap-2">
+                    <label htmlFor="email">Email</label>
+                    <input id="email" className="rounded-sm border-gray-300 border p-2" type="email" placeholder="rayane.sirri@uit.ac.ma" onInput={(e) => setEmail(e.currentTarget.value)}/>                   </div>
+                <div className="flex flex-col gap-2">
+                    <label htmlFor="password">Password</label>
+                    <input id="password" className="rounded-sm border-gray-300 border p-2" required={true} type="password" placeholder="••••••••••••" onInput={(e) => setPassword(e.currentTarget.value)}/>
+                </div>
+                <div className="flex flex-col">
+                    <button type="submit" className="text-start bg-blue-800 border-2 p-2 px-4.5 border-transparent text-white rounded-[10px] font-normal" disabled={!email || !password}>
+                        Sign in
+                    </button>
+                </div>
+            </div>
+        </form>
+    )
+}
