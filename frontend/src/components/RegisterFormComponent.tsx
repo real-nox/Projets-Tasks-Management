@@ -130,7 +130,7 @@ export default function RegisterFormComponent({setUsername, username, setEmail, 
                     )}
                     <div className="flex flex-col pt-1 pb-5">
                         <button type="submit" className="bg-blue-800 border-2 p-2 px-4.5 border-transparent text-white rounded-[10px] font-normal cursor-pointer transition-colors duration-150 enabled:hover:bg-blue-700 disabled:opacity-70">
-                            Sign in
+                            Create account
                         </button>
                     </div>
                     <div className="flex flex-col gap-2 text-center">
