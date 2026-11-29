@@ -83,7 +83,13 @@ export default function RegisterFormComponent({setUsername, username, setEmail, 
 
         console.log(password, email, username)
 
-        await registerAPI(password, email, username)
+        const result = await registerAPI(username, email, password)
+        if (result?.error) {
+            setErrors((prevState) => ({
+                ...prevState,
+                serverError: result?.error
+            }))
+        }
     }
 
     return (
