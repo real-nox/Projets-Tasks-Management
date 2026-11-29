@@ -1,13 +1,13 @@
 package org.project_task.backend.controllers;
 
 import org.project_task.backend.dto.LoginDTO;
+import org.project_task.backend.dto.RegisterDTO;
 import org.project_task.backend.entities.Users;
 import org.project_task.backend.repositories.UserRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-@CrossOrigin(origins = "http://localhost:5173", allowCredentials = "true")
 @RestController
 @RequestMapping("/api/auth/")
 public class AuthController {
