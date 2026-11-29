@@ -1,21 +1,13 @@
 import axios from "axios";
 
-export const registerAPI = async (email: string, password: string, username: string) => {
+export const registerAPI = async (username: string, email: string, password: string) => {
     try {
-        const res = await axios.post("http://localhost:5000/api/auth/register", {
-            username,
-            email,
-            password,
-        })
-
-        console.log(res)
-        /*if (res.status !== 200) {
-            return false
-        }
-        const result = await res.data();
-
-        console.log(result)*/
+        return (await axios.post("http://localhost:5000/api/auth/register", {
+            username, email, password,
+        }, {
+            withCredentials: true,
+        })).data;
     } catch (error) {
-        console.error(error)
+        return error?.response.data
     }
 }
