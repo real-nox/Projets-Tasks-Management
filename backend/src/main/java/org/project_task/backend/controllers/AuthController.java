@@ -1,17 +1,23 @@
 package org.project_task.backend.controllers;
 
+import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import org.project_task.backend.dto.LoginDTO;
 import org.project_task.backend.dto.RegisterDTO;
 import org.project_task.backend.entities.Users;
 import org.project_task.backend.repositories.UserRepository;
 import org.project_task.backend.services.JwtService;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.Duration;
 import java.util.Map;
 import java.util.Optional;
 
@@ -47,7 +53,7 @@ public class AuthController {
     }
 
     @PostMapping("/register")
-    public ResponseEntity<?> registerUser(@RequestBody RegisterDTO requestBody) {
+    public ResponseEntity<?> registerUser(HttpServletResponse response, @RequestBody RegisterDTO requestBody) {
         System.out.println(requestBody);
 
         if (userRepository.existsByEmail(requestBody.email())) {
@@ -62,8 +68,20 @@ public class AuthController {
         userRepository.save(user);
 
         UserDetails details = userDetailsService.loadUserByUsername(user.getUsername());
+        var token = jwtService.generateToken(details);
+        //Cookie
+
+        ResponseCookie cookie = ResponseCookie.from("ssid", token)
+                .httpOnly(true)
+                .secure(true)
+                .path("/")
+                .sameSite("Lax")
+                .maxAge(Duration.ofMinutes(15))
+                .build();
+
+        response.addHeader(HttpHeaders.SET_COOKIE, cookie.toString());
         return ResponseEntity
                 .status(HttpStatus.CREATED)
-                .body(Map.of("token", jwtService.generateToken(details)));
+                .body(Map.of("token", token));
     }
 }
