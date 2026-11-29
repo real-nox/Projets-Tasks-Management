@@ -1,6 +1,7 @@
 import {type SubmitEvent, useState} from "react"
 import { Circle, CircleCheck } from "lucide-react";
 import type {PasswordRestrictions, PasswordRules} from "../types/PasswordInterfaces.ts";
+import {registerAPI} from "../api/AuthAPI.ts";
 
 const passwordRules : PasswordRules[] = [
     {
@@ -82,33 +83,7 @@ export default function RegisterFormComponent({setUsername, username, setEmail, 
 
         console.log(password, email, username)
 
-        try {
-            const res = await fetch("http://localhost:5000/api/auth/register", {
-                method: "POST",
-                headers: { "Content-Type" : "application/json"},
-                body: JSON.stringify({
-                    email,
-                    password,
-                    username
-                }),
-                credentials: "include"
-            })
-
-            if (!res.ok) {
-                return false
-            }
-            const result = await res.json();
-
-            console.log(result)
-        } catch (error) {
-            console.error(error)
-            setErrors((prevState) => (
-                {
-                    ...prevState,
-                    serverError:  error.message
-                }
-            ))
-        }
+        await registerAPI(password, email, username)
     }
 
     return (
