@@ -1,5 +1,6 @@
 import RegisterFormComponent from "../components/RegisterFormComponent.tsx";
 import {useState} from "react";
+import LeftSideAuthComponent from "../components/LeftSideAuthComponent.tsx";
 
 export default function Register() {
     const [username, setUsername] = useState("")
@@ -16,6 +17,7 @@ export default function Register() {
                 setPassword={setPassword}
                 setEmail={setEmail}
             />
+            <LeftSideAuthComponent />
         </div>
     )
 }
