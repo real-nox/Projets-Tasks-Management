@@ -4,7 +4,12 @@ import org.project_task.backend.entities.Users;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
+import java.util.Optional;
+
 @Repository
 public interface UserRepository extends JpaRepository<Users, Integer> {
-    Users findUsersByEmail(String email);
+    Optional<Users> findUsersByEmail(String email);
+    Optional<Users> findUsersByUsername(String username);
+    boolean existsByEmail(String email);
+    boolean existsByUsername(String username);
 }
