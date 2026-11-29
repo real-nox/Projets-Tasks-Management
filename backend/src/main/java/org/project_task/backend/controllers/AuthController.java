@@ -17,8 +17,9 @@ public class AuthController {
         this.userRepository = userRepository;
     }
 
-    /*@PostMapping("/login")
+    @PostMapping("/login")
     public ResponseEntity<Users> loginUser(@RequestBody LoginDTO requestBody) {
+        System.out.println(requestBody);
         if (requestBody.email() == null || requestBody.password() == null) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
@@ -30,5 +31,22 @@ public class AuthController {
         }
 
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
-    }*/
+    }
+
+    @PostMapping("/register")
+    public ResponseEntity<Users> registerUser(@RequestBody RegisterDTO requestBody) {
+        System.out.println(requestBody);
+        return ResponseEntity.ok().body(userRepository.findUsersByEmail(requestBody.email()));
+        /*if (requestBody.email() == null || requestBody.password() == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
+
+        Users user = userRepository.findUsersByEmail(requestBody.email());
+
+        if (user != null) {
+            return ResponseEntity.ok().body(user);
+        }
+
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();*/
+    }
 }
