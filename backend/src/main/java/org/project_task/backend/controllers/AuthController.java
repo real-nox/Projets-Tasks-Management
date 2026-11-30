@@ -37,19 +37,54 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<Users> loginUser(@RequestBody LoginDTO requestBody) {
+    public ResponseEntity<?> loginUser(HttpServletResponse response, @RequestBody RegisterDTO requestBody) {
         System.out.println(requestBody);
-        if (requestBody.email() == null || requestBody.password() == null) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+
+        String email = requestBody.email().trim().toLowerCase();
+        String password = requestBody.password();
+
+        System.out.println(email + password);
+
+        Users user = userRepository.findUsersByEmail(email).orElseGet(() -> null);
+
+        if (user == null) {
+            return ResponseEntity.notFound().build();
         }
 
-        Users user = userRepository.findUsersByEmail(requestBody.email()).orElse(null);
+        String hashedPwd = user.getPassword();
+        boolean isSamePwd = passwordEncoder.matches(password, hashedPwd);
 
-        if (user != null) {
-            return ResponseEntity.ok().body(user);
+        if (!isSamePwd) {
+            return ResponseEntity.badRequest().build();
         }
 
-        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        UserDetails details = userDetailsService.loadUserByUsername(user.getUsername());
+        var accessToken = jwtService.generateAccessToken(details);
+        var refreshToken = jwtService.generateRefreshToken(details);
+        //Cookie
+
+        ResponseCookie cookie = ResponseCookie.from("ssid", accessToken)
+                .httpOnly(true)
+                .secure(true)
+                .path("/")
+                .sameSite("Lax")
+                .maxAge(Duration.ofMinutes(15))
+                .build();
+
+        ResponseCookie cookieRefresh = ResponseCookie.from("ssidR", refreshToken)
+                .httpOnly(true)
+                .secure(true)
+                .path("/api/auth/refresh")
+                .sameSite("Lax")
+                .maxAge(Duration.ofDays(30))
+                .build();
+
+        response.addHeader(HttpHeaders.SET_COOKIE, cookie.toString());
+        response.addHeader(HttpHeaders.SET_COOKIE, cookieRefresh.toString());
+
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(new AuthResponseDTO(true, accessToken, refreshToken, user));
     }
 
     @PostMapping("/register")
