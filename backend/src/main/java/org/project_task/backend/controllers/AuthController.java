@@ -1,7 +1,5 @@
 package org.project_task.backend.controllers;
 
-import jakarta.servlet.http.Cookie;
-import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.project_task.backend.dto.AuthResponseDTO;
 import org.project_task.backend.dto.LoginDTO;
@@ -15,13 +13,11 @@ import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
-import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.Duration;
 import java.util.Map;
-import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/auth/")
@@ -39,7 +35,7 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<?> loginUser(HttpServletResponse response, @RequestBody RegisterDTO requestBody) {
+    public ResponseEntity<?> loginUser(HttpServletResponse response, @RequestBody LoginDTO requestBody) {
         System.out.println(requestBody);
 
         String email = requestBody.email().trim().toLowerCase();
