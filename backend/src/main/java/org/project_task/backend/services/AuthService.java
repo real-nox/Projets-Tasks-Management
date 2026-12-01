@@ -68,10 +68,9 @@ public class AuthService {
     }
 
     public ResponseEntity<?> createCookies(HttpServletResponse response, Users user) {
-        UserDetails details = userDetailsService.loadUserByUsername(user.getUsername());
 
-        var accessToken = jwtService.generateAccessToken(details);
-        var refreshToken = jwtService.generateRefreshToken(details);
+        var accessToken = jwtService.generateAccessToken(user);
+        var refreshToken = jwtService.generateRefreshToken(user);
 
         //Cookie
         ResponseCookie cookie = ResponseCookie.from("ssid", accessToken)
