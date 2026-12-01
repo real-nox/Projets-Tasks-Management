@@ -1,7 +1,7 @@
 import {type SubmitEvent, useState} from "react"
 import { Circle, CircleCheck } from "lucide-react";
 import type {PasswordRestrictions, PasswordRules} from "../types/PasswordInterfaces.ts";
-import {registerAPI} from "../api/AuthAPI.ts";
+import {useAuth} from "../hooks/UseAuth.tsx";
 
 const passwordRules : PasswordRules[] = [
     {
@@ -39,6 +39,7 @@ export default function RegisterFormComponent({setUsername, username, setEmail, 
     password: string,
     username: string
 }) {
+    const { register } = useAuth()
     const [showPwdOptions, setShowPwdOptions] = useState<boolean>(false)
     const [pwdRestrictions, setPwdRestrictions] = useState<PasswordRestrictions>({
         hasUpperCase: false,
@@ -82,12 +83,13 @@ export default function RegisterFormComponent({setUsername, username, setEmail, 
         }
 
         console.log(password, email, username)
+        await register(username, email, password)
 
-        const result = await registerAPI(username, email, password)
+        const result = await register(username, email, password);
         if (result?.error) {
             setErrors((prevState) => ({
                 ...prevState,
-                serverError: result?.error
+                serverError: result?.error?.error
             }))
         }
     }
@@ -100,9 +102,13 @@ export default function RegisterFormComponent({setUsername, username, setEmail, 
                     <div className="flex flex-col gap-3 w-[28vw] pb-4">
                         <p className="text-4xl">Welcome register</p>
                     </div>
-                    <div className="flex flex-col gap-1">
-                        {errors.serverError && (<p className="text-[12px] text-red-500">{errors.serverError}</p>)}
-                    </div>
+                    {
+                        errors.serverError && (
+                            <div className="flex flex-col gap-1">
+                                <p className="text-[12px] text-red-500">{errors.serverError}</p>
+                            </div>
+                        )}
+
                     <div className="flex flex-col gap-1">
                         <label htmlFor="username">Username</label>
                         <input id="username" className="rounded-[10px] border-gray-300 border p-2" type="text" placeholder="Rayane SIRRI" onInput={(e) => setUsername(e.currentTarget.value)}/>                   </div>

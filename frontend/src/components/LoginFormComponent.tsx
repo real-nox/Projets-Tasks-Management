@@ -1,4 +1,5 @@
-import type { SubmitEvent } from "react"
+import {type SubmitEvent, useEffect, useState} from "react"
+import {useAuth} from "../hooks/UseAuth.tsx";
 
 export default function LoginFormComponent({setEmail, setPassword, email, password}: {
     setEmail: (text: string) => void,
@@ -6,39 +7,31 @@ export default function LoginFormComponent({setEmail, setPassword, email, passwo
     email: string,
     password: string
 }) {
+    const { login } = useAuth()
 
-    //To completed later like register
+    const [error, setError] = useState<string>();
 
     const LoginSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
         e.preventDefault()
 
         console.log(password, email)
 
-        try {
-            const res = await fetch("http://localhost:5000/api/auth/login", {
-                method: "POST",
-                headers: { "Content-Type" : "application/json"},
-                body: JSON.stringify({
-                    "email": email,
-                    "password": password
-                }),
-                credentials: "include"
-            })
+        const response = await login(email, password);
 
-            if (!res.ok) {
-                return false
-            }
-            const result = await res.json();
-
-            console.log(result)
-        } catch (error) {
-            console.error(error)
+        if (!response.success) {
+            setError(response.error?.error);
         }
     }
+
     return (
         <div className="h-screen flex justify-center items-center w-1/2">
             <form method="post" onSubmit={(e) => LoginSubmit(e)}>
                 <div className="flex flex-col gap-3 w-[28vw]">
+                    { error && (
+                        <div className="flex flex-col gap-1">
+                            <p className="text-[12px] text-red-500">{error}</p>
+                        </div>
+                    )}
                     <div className="flex flex-col gap-2">
                         <label htmlFor="email">Email</label>
                         <input id="email" className="rounded-sm border-gray-300 border p-2" type="email" placeholder="rayane.sirri@uit.ac.ma" onInput={(e) => setEmail(e.currentTarget.value)}/>                   </div>
