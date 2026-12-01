@@ -34,14 +34,14 @@ public class AuthService {
         Users user = userRepository.findUsersByEmail(email).orElseGet(() -> null);
 
         if (user == null) {
-            return ResponseEntity.notFound().build();
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", "Email/Password inccorrect"));
         }
 
         String hashedPwd = user.getPassword();
         boolean isSamePwd = passwordEncoder.matches(password, hashedPwd);
 
         if (!isSamePwd) {
-            return ResponseEntity.badRequest().build();
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", "Email/Password inccorrect"));
         }
 
         return createCookies(response, user);
@@ -94,6 +94,6 @@ public class AuthService {
 
         return ResponseEntity
                 .status(HttpStatus.CREATED)
-                .body(/*new AuthResponseDTO(true, accessToken, refreshToken)*/ true);
+                .body(new AuthResponseDTO(true, accessToken, refreshToken));
     }
 }
