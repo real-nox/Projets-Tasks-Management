@@ -4,6 +4,7 @@ import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
+import org.project_task.backend.entities.Users;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
@@ -16,7 +17,7 @@ import java.util.Date;
 public class JwtService {
     private final SecretKey key;
     private final long expirationTime;
-    private long refreshExpirationTime;
+    private final long refreshExpirationTime;
 
     public JwtService(@Value("${jwt.secKey}") String base64Secret,
                       @Value("${jwt.expMS}") long expirationMs,
@@ -26,10 +27,10 @@ public class JwtService {
         this.refreshExpirationTime = refreshExpirationTime;
     }
 
-    public String generateAccessToken(UserDetails user) {
+    public String generateAccessToken(Users user) {
         Instant now = Instant.now();
         return  Jwts.builder()
-                .subject(user.getUsername())
+                .subject(user.getId().toString())
                 .claim("type", "access")
                 .issuedAt(Date.from(now))
                 .expiration(Date.from(now.plusMillis(expirationTime)))
@@ -37,10 +38,10 @@ public class JwtService {
                 .compact();
     }
 
-    public String generateRefreshToken(UserDetails user) {
+    public String generateRefreshToken(Users user) {
         Instant now = Instant.now();
         return Jwts.builder()
-                .subject(user.getUsername())
+                .subject(user.getId().toString())
                 .claim("type", "refresh")
                 .issuedAt(Date.from(now))
                 .expiration(Date.from(now.plusMillis(refreshExpirationTime)))
