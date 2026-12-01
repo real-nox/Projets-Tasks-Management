@@ -2,7 +2,6 @@ package org.project_task.backend.services;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
-import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.beans.factory.annotation.Value;
@@ -10,25 +9,41 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
 import javax.crypto.SecretKey;
+import java.time.Instant;
 import java.util.Date;
 
 @Service
 public class JwtService {
     private final SecretKey key;
     private final long expirationTime;
+    private long refreshExpirationTime;
 
     public JwtService(@Value("${jwt.secKey}") String base64Secret,
-                      @Value("${jwt.expMS:900000}") long expirationMs) {
+                      @Value("${jwt.expMS}") long expirationMs,
+                      @Value("${jwt.expRMS}") long refreshExpirationTime) {
         this.key = Keys.hmacShaKeyFor(Decoders.BASE64.decode(base64Secret));
         this.expirationTime = expirationMs;
+        this.refreshExpirationTime = refreshExpirationTime;
     }
 
-    public String generateToken(UserDetails user) {
-        Date now = new Date();
+    public String generateAccessToken(UserDetails user) {
+        Instant now = Instant.now();
         return  Jwts.builder()
                 .subject(user.getUsername())
-                .issuedAt(now)
-                .expiration(new Date(now.getTime() + expirationTime))
+                .claim("type", "access")
+                .issuedAt(Date.from(now))
+                .expiration(Date.from(now.plusMillis(expirationTime)))
+                .signWith(key)
+                .compact();
+    }
+
+    public String generateRefreshToken(UserDetails user) {
+        Instant now = Instant.now();
+        return Jwts.builder()
+                .subject(user.getUsername())
+                .claim("type", "refresh")
+                .issuedAt(Date.from(now))
+                .expiration(Date.from(now.plusMillis(refreshExpirationTime)))
                 .signWith(key)
                 .compact();
     }
