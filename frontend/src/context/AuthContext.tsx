@@ -5,7 +5,7 @@ import { AuthContext } from "../hooks/UseAuth.tsx";
 
 let accessToken: string | null = null
 
-const api = axios.create({ baseURL: "http://localhost:5000/api/auth", withCredentials: true });
+const api = axios.create({ baseURL: "http://localhost:5000/api", withCredentials: true });
 
 api.interceptors.request.use((config) => {
     if (accessToken)
@@ -51,14 +51,32 @@ export default function AuthProvider({ children }: { children : ReactNode }) {
         };
     }, [])
 
+    //Register
+    const register = useCallback(async (username: string, email: string, password: string) => {
+        try {
+            const {data} = await api.post('/auth/register', {username, email, password});
+            accessToken = data.accessToken;
+            setUser(data.user ?? null)
+            setAccessKey(data.accessKey)
+            setLoading(false)
+            return {success: true, error: ""};
+        } catch (err) {
+            return {success: false, error: err?.response?.data ?? err.message};
+        }
+    }, [])
+
     //Login
     const login = useCallback(async (email: string, password: string) => {
-        const { data } = await api.post('/auth/login', {email, password});
-        accessToken = data.accessToken;
-        setUser(data.user ?? null)
-        setAccessKey(data.accessKey)
-        setLoading(false)
-        return;
+        try {
+            const {data} = await api.post('/auth/login', { email, password });
+            accessToken = data.accessToken;
+            setUser(data.user ?? null)
+            setAccessKey(data.accessKey)
+            setLoading(false)
+            return {success: true, error: ""};
+        } catch (err) {
+            return {success: false, error: err?.response?.data ?? err.message};
+        }
     }, [])
 
     //Logout
@@ -71,7 +89,7 @@ export default function AuthProvider({ children }: { children : ReactNode }) {
     }, [])
 
     return (
-        <AuthContext.Provider value={{ user, accessKey: accessKey ?? "", loading, login, logout }}>
+        <AuthContext.Provider value={{ user, accessKey: accessKey ?? "", loading, register, login, logout }}>
             {children}
         </AuthContext.Provider>
     );
