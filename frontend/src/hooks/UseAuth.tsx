@@ -1,0 +1,18 @@
+import {createContext, useContext} from "react";
+import type {UserAuth} from "../types/GlobalTypes.ts";
+
+interface AuthContextType {
+    user: UserAuth | null
+    accessKey: string
+    loading: boolean
+    login: (email: string, password: string) => Promise<void>
+    logout: () => Promise<void>
+}
+
+export const AuthContext = createContext<AuthContextType | null>(null)
+
+export function useAuth() {
+    const ctx = useContext(AuthContext);
+    if (!ctx) throw new Error('useAuth must be used within AuthProvider');
+    return ctx;
+}
