@@ -1,0 +1,100 @@
+package org.project_task.backend.services;
+
+import jakarta.servlet.http.HttpServletResponse;
+import org.project_task.backend.dto.AuthResponseDTO;
+import org.project_task.backend.entities.Users;
+import org.project_task.backend.repositories.UserRepository;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseCookie;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+
+import java.time.Duration;
+import java.util.Map;
+
+@Service
+public class AuthService {
+    final UserDetailsService userDetailsService;
+    private final JwtService jwtService;
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
+
+    public AuthService(UserDetailsService userDetailsService, JwtService jwtService, UserRepository userRepository, PasswordEncoder passwordEncoder) {
+        this.userDetailsService = userDetailsService;
+        this.jwtService = jwtService;
+        this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
+    }
+
+    public ResponseEntity<?> loginUserService(HttpServletResponse response, String email, String password) {
+        Users user = userRepository.findUsersByEmail(email).orElseGet(() -> null);
+
+        if (user == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        String hashedPwd = user.getPassword();
+        boolean isSamePwd = passwordEncoder.matches(password, hashedPwd);
+
+        if (!isSamePwd) {
+            return ResponseEntity.badRequest().build();
+        }
+
+        return createCookies(response, user);
+    }
+
+    public ResponseEntity<?> registerUserService(HttpServletResponse response, String email, String username, String password) {
+        if (userRepository.existsByEmail(email)) {
+            return ResponseEntity.status(HttpStatus.CONFLICT)
+                    .body(Map.of("error", "Email already taken!"));
+        }
+
+        if (userRepository.existsByUsername(username)) {
+            return ResponseEntity.status(HttpStatus.CONFLICT)
+                    .body(Map.of("error", "Username already taken!"));
+        }
+
+        Users user = new Users();
+        user.setEmail(email);
+        user.setUsername(username);
+        user.setPassword(passwordEncoder.encode(password));
+        userRepository.save(user);
+
+        return createCookies(response, user);
+    }
+
+    public ResponseEntity<?> createCookies(HttpServletResponse response, Users user) {
+        UserDetails details = userDetailsService.loadUserByUsername(user.getUsername());
+
+        var accessToken = jwtService.generateAccessToken(details);
+        var refreshToken = jwtService.generateRefreshToken(details);
+
+        //Cookie
+        ResponseCookie cookie = ResponseCookie.from("ssid", accessToken)
+                .httpOnly(true)
+                .secure(true)
+                .path("/")
+                .sameSite("Lax")
+                .maxAge(Duration.ofMinutes(15))
+                .build();
+
+        ResponseCookie cookieRefresh = ResponseCookie.from("ssidR", refreshToken)
+                .httpOnly(true)
+                .secure(true)
+                .path("/api/auth/refresh")
+                .sameSite("Lax")
+                .maxAge(Duration.ofDays(30))
+                .build();
+
+        response.addHeader(HttpHeaders.SET_COOKIE, cookie.toString());
+        response.addHeader(HttpHeaders.SET_COOKIE, cookieRefresh.toString());
+
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(/*new AuthResponseDTO(true, accessToken, refreshToken)*/ true);
+    }
+}
