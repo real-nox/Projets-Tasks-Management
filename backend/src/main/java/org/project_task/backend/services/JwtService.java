@@ -57,6 +57,8 @@ public class JwtService {
         return parse(token).getSubject();
     }
 
+    public long extractId(String id) { return Long.parseLong(id); }
+
     public boolean isValid(String token, UserDetails user) {
         try {
             Claims c = parse(token);
