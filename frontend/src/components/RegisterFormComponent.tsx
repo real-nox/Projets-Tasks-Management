@@ -2,6 +2,7 @@ import {type SubmitEvent, useState} from "react"
 import { Circle, CircleCheck } from "lucide-react";
 import type {PasswordRestrictions, PasswordRules} from "../types/PasswordInterfaces.ts";
 import {useAuth} from "../hooks/UseAuth.tsx";
+import {Navigate} from "react-router-dom";
 
 const passwordRules : PasswordRules[] = [
     {
@@ -39,7 +40,7 @@ export default function RegisterFormComponent({setUsername, username, setEmail, 
     password: string,
     username: string
 }) {
-    const { register } = useAuth()
+    const { register, loading, user } = useAuth()
     const [showPwdOptions, setShowPwdOptions] = useState<boolean>(false)
     const [pwdRestrictions, setPwdRestrictions] = useState<PasswordRestrictions>({
         hasUpperCase: false,
@@ -82,17 +83,25 @@ export default function RegisterFormComponent({setUsername, username, setEmail, 
             return;
         }
 
-        console.log(password, email, username)
-        await register(username, email, password)
-
-        const result = await register(username, email, password);
-        if (result?.error) {
-            setErrors((prevState) => ({
-                ...prevState,
-                serverError: result?.error?.error
-            }))
+        try {
+            const response = await register(username, email, password)
+            if (response?.error) {
+                setErrors((prevState) => ({
+                    ...prevState,
+                    serverError: response?.error
+                }))
+            }
+        } catch {
+            setErrors((prevState) => (
+                {
+                    ...prevState,
+                    serverError: "Something went wrong, please try again",
+                }));
         }
     }
+
+    if (loading) return null
+    if (user) return <Navigate to={user.id_org ? "/dashboard" : "/new"} replace />
 
     return (
         <div className="h-screen flex justify-center items-center w-1/2">

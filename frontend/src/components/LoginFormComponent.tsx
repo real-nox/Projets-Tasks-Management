@@ -1,6 +1,6 @@
-import {type SubmitEvent, useEffect, useState} from "react"
+import {type SubmitEvent, useState} from "react"
 import {useAuth} from "../hooks/UseAuth.tsx";
-import {Navigate, useNavigate} from "react-router-dom";
+import {Navigate} from "react-router-dom";
 
 export default function LoginFormComponent({setEmail, setPassword, email, password}: {
     setEmail: (text: string) => void,
@@ -23,7 +23,6 @@ export default function LoginFormComponent({setEmail, setPassword, email, passwo
             if (!response.success) {
                 setError(response.error || "Login failed")
             }
-            // on success, user gets set and the <Navigate> below redirects
         } catch {
             setError("Something went wrong, please try again")
         } finally {

@@ -13,6 +13,9 @@ api.interceptors.request.use((config) => {
     return config;
 })
 
+const getError = (err: unknown, fallback: string) =>
+    axios.isAxiosError(err) ? err.response?.data?.error ?? fallback : fallback
+
 export default function AuthProvider({ children }: { children : ReactNode }) {
     const [accessKey, setAccessKey] = useState<string | null>(null)
     const [user, setUser] = useState<UserAuth | null>(null)
@@ -59,7 +62,7 @@ export default function AuthProvider({ children }: { children : ReactNode }) {
             setAccessKey(data.accessKey)
             return {success: true, error: ""};
         } catch (err) {
-            return {success: false, error: err?.response?.data ?? err.message};
+            return {success: false, error: getError(err, "Registration failed")};
         }
     }, [fetchMe])
 
@@ -72,7 +75,7 @@ export default function AuthProvider({ children }: { children : ReactNode }) {
             setAccessKey(data.accessKey)
             return {success: true, error: ""};
         } catch (err) {
-            return {success: false, error: err?.response?.data ?? err.message};
+            return {success: false, error: getError(err, "Login failed")};
         }
     }, [fetchMe])
 
