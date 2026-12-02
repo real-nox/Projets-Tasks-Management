@@ -4,14 +4,16 @@ import Register from "./pages/Register.tsx";
 import {ProtectedRoutes, RequireOrg} from "./components/ProtectedRoutes.tsx";
 import CreateOrganization from "./pages/organization/CreateOrganization.tsx";
 import Dashboard from "./pages/Dashboard.tsx";
+import PublicRoutes from "./components/PublicRoutes.tsx";
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
-          <Route path={'/login'} element={<LoginPage />}/>
-          <Route path={'/register'} element={<Register />} />
-
+          <Route element={<PublicRoutes />}>
+            <Route path={'/login'} element={<LoginPage />}/>
+            <Route path={'/register'} element={<Register />} />
+          </Route>
           <Route element={<ProtectedRoutes />}>
               <Route element={<RequireOrg />}>
                   <Route path={'/new'} element={<CreateOrganization />} />
