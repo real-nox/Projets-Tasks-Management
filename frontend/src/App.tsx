@@ -1,21 +1,22 @@
 import {BrowserRouter, Routes, Route } from 'react-router'
 import LoginPage from "./pages/Login.tsx";
 import Register from "./pages/Register.tsx";
-import {useAuth} from "./hooks/UseAuth.tsx";
-import ProtectedRoutes from "./components/ProtectedRoutes.tsx";
+import {ProtectedRoutes, RequireOrg} from "./components/ProtectedRoutes.tsx";
+import CreateOrganization from "./pages/organization/CreateOrganization.tsx";
+import Dashboard from "./pages/Dashboard.tsx";
 
 function App() {
-    const { user } = useAuth();
-    const isAuthenticated = Boolean(user)
-
   return (
     <BrowserRouter>
       <Routes>
-        <Route path={'/login'} element={<LoginPage />}/>
-        <Route path={'/register'} element={<Register />} />
+          <Route path={'/login'} element={<LoginPage />}/>
+          <Route path={'/register'} element={<Register />} />
 
-          <Route element={<ProtectedRoutes isAuthenticated={isAuthenticated} isCompleted={!user?.id_org}/>}>
-              <Route path={'*'} />
+          <Route element={<ProtectedRoutes />}>
+              <Route element={<RequireOrg />}>
+                  <Route path={'/new'} element={<CreateOrganization />} />
+              </Route>
+              <Route path={'/dashboard'} element={<Dashboard />} />
           </Route>
       </Routes>
     </BrowserRouter>
