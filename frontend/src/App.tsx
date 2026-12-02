@@ -2,7 +2,7 @@ import {BrowserRouter, Routes, Route } from 'react-router'
 import LoginPage from "./pages/Login.tsx";
 import Register from "./pages/Register.tsx";
 import {ProtectedRoutes, RequireNoOrg, RequireOrg} from "./components/ProtectedRoutes.tsx";
-import CreateOrganization from "./pages/organization/CreateOrganization.tsx";
+import SetupOrganization from "./pages/organization/SetupOrganization.tsx";
 import Dashboard from "./pages/Dashboard.tsx";
 import PublicRoutes from "./components/PublicRoutes.tsx";
 
@@ -16,7 +16,7 @@ function App() {
           </Route>
           <Route element={<ProtectedRoutes />}>
               <Route element={<RequireNoOrg />}>
-                  <Route path={'/new'} element={<CreateOrganization />} />
+                  <Route path={'/new'} element={<SetupOrganization />} />
               </Route>
               <Route element={<RequireOrg />}>
                   <Route path={'/dashboard'} element={<Dashboard />} />
