@@ -15,69 +15,66 @@ api.interceptors.request.use((config) => {
 
 export default function AuthProvider({ children }: { children : ReactNode }) {
     const [accessKey, setAccessKey] = useState<string | null>(null)
-    const [user, setUser] = useState<UserAuth | null>(null);
-    const [loading, setLoading] = useState(/*true*/ false)
+    const [user, setUser] = useState<UserAuth | null>(null)
+    const [loading, setLoading] = useState(true)
+
+    //Fetch current user
+    const fetchMe = useCallback(async () => {
+        const { data } = await api.post<UserAuth>("/auth/me")
+        setUser(data)
+        return data
+    }, [])
 
     //Refresh
     useEffect(() => {
-        let active = true
-        api.post('/me').then(({ data }) => {
-            if (data) {
-                setUser(data);
-                active = false
-            }
-        }).catch(() => {
-            return null
-        });
-
-       /* api.post('/refresh')
-            .then(({ data }) => {
-                if (!active) return
-                accessToken = data.accessToken ?? null
-                console.log(data)
-                setAccessKey(accessToken)
-                if (data.user) setUser(data.user)
-            })
-            .catch(() => {
-                if (!active) return;
-                accessToken = null;
-                setAccessKey(null);
-                setUser(null);
-            })
+        fetchMe()
+            .catch(() => setUser(null))
             .finally(() => setLoading(false))
+    }, [fetchMe])
+
+
+    /* api.post('/refresh')
+         .then(({ data }) => {
+             if (!active) return
+             accessToken = data.accessToken ?? null
+             console.log(data)
+             setAccessKey(accessToken)
+             if (data.user) setUser(data.user)
+         })
+         .catch(() => {
+             if (!active) return;
+             accessToken = null;
+             setAccessKey(null);
+             setUser(null);
+         })
+         .finally(() => setLoading(false))
 */
-        return () => {
-            active = false;
-        };
-    }, [])
 
     //Register
     const register = useCallback(async (username: string, email: string, password: string) => {
         try {
             const {data} = await api.post('/auth/register', {username, email, password});
+            await fetchMe()
             accessToken = data.accessToken;
-            setUser(data.user ?? null)
             setAccessKey(data.accessKey)
-            setLoading(false)
             return {success: true, error: ""};
         } catch (err) {
             return {success: false, error: err?.response?.data ?? err.message};
         }
-    }, [])
+    }, [fetchMe])
 
     //Login
     const login = useCallback(async (email: string, password: string) => {
         try {
             const {data} = await api.post('/auth/login', { email, password });
+            await fetchMe()
             accessToken = data.accessToken;
-            setUser(data.user ?? null)
             setAccessKey(data.accessKey)
-            setLoading(false)
             return {success: true, error: ""};
         } catch (err) {
             return {success: false, error: err?.response?.data ?? err.message};
         }
-    }, [])
+    }, [fetchMe])
 
     //Logout
     const logout = useCallback(async () => {
