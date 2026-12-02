@@ -14,7 +14,7 @@ function App() {
         <Route path={'/login'} element={<LoginPage />}/>
         <Route path={'/register'} element={<Register />} />
 
-          <Route element={<ProtectedRoutes isAuthenticated={isAuthenticated}/>}>
+          <Route element={<ProtectedRoutes isAuthenticated={isAuthenticated} isCompleted={!user?.id_org}/>}>
               <Route path={'*'} />
           </Route>
       </Routes>
