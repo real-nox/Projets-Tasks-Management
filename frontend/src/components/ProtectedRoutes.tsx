@@ -15,3 +15,9 @@ export function RequireOrg() {
     if (!user?.id_org) return <Navigate to={"/new"} replace/>
     return <Outlet />
 }
+
+export function RequireNoOrg() {
+    const { user } = useAuth()
+    if (user?.id_org) return <Navigate to="/dashboard" replace />
+    return <Outlet />
+}
