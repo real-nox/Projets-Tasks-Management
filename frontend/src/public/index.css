@@ -1,5 +1,40 @@
 @import "tailwindcss";
+@config "../../tailwind.config.js";
 :root {
-    font-family: "Inter", sans-serif;
-    font-optical-sizing: auto;
+    --bg: #F3EFE6;
+    --surface: #FBF9F3;
+    --surface-2: #E9E4D6;
+    --border: #D6CFBD;
+    --text: #1B1B18;
+    --muted: #6F6A5C;
+    --primary: #1B1B18;
+    --on-primary: #F3EFE6;
+    --accent: #E8452C;
+    --accent-ink: #B8321C;
+    --success: #2F6B4F;
+    --info: #2E5E8C;
+    --warning: #B7791F;
+    --danger: #B3261E;
+    --radius: 4px;
+    --bw: 1px;
+    --font-head: "Fraunces", Georgia, serif;
+    --font-body: "Instrument Sans", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", monospace;
+}
+
+[data-theme="dark"] {
+    --bg: #14130F;
+    --surface: #1C1A15;
+    --surface-2: #26231C;
+    --border: #3A362B;
+    --text: #EFE9DA;
+    --muted: #9B947F;
+    --primary: #EFE9DA;
+    --on-primary: #14130F;
+    --accent: #FF6A4D;
+    --accent-ink: #FF6A4D;
+    --success: #7FC9A0;
+    --info: #7FB0E0;
+    --warning: #E6B450;
+    --danger: #FF7A64;
 }
