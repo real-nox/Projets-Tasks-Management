@@ -7,7 +7,7 @@ export default function LoginPage() {
     const [password , setPassword] = useState<string>("")
 
     return (
-        <div className="h-screen flex justify-center items-center">
+        <div className="bg-bg h-screen flex justify-center items-center">
             <LoginFormComponent email={email} setEmail={setEmail} setPassword={setPassword} password={password} />
             {/*<p>Hi</p>
             <br/>

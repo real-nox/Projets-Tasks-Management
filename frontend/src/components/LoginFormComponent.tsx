@@ -37,22 +37,28 @@ export default function LoginFormComponent({setEmail, setPassword, email, passwo
         <div className="h-screen flex justify-center items-center w-1/2">
             <form method="post" onSubmit={(e) => LoginSubmit(e)}>
                 <div className="flex flex-col gap-3 w-[28vw]">
+                    <div className="flex flex-col gap-2">
+                        <h1 className={"font-head text-[70px]"}>Login In</h1>
+                    </div>
                     { error && (
-                        <div className="flex flex-col gap-1">
-                            <p className="text-[12px] text-red-500">{error}</p>
+                        <div className="flex flex-col gap-1 text-center">
+                            <p className="text-[20px] text-danger font-head">{error}</p>
                         </div>
                     )}
                     <div className="flex flex-col gap-2">
-                        <label htmlFor="email">Email</label>
-                        <input id="email" className="rounded-sm border-gray-300 border p-2" type="email" placeholder="rayane.sirri@uit.ac.ma" onInput={(e) => setEmail(e.currentTarget.value)}/>                   </div>
+                        <label htmlFor="email" className={"text-text font-body"}>Email</label>
+                        <input id="email" className="bg-surface rounded border border-border p-2 font-body" type="email" placeholder="rayane.sirri@uit.ac.ma" onInput={(e) => setEmail(e.currentTarget.value)}/>                   </div>
                     <div className="flex flex-col gap-2">
-                        <label htmlFor="password">Password</label>
-                        <input id="password" className="rounded-sm border-gray-300 border p-2" required={true} type="password" placeholder="••••••••••••" onInput={(e) => setPassword(e.currentTarget.value)}/>
+                        <label htmlFor="password" className={"text-text font-body"}>Password</label>
+                        <input id="password" className="bg-surface rounded border border-border p-2 font-body" required={true} type="password" placeholder="••••••••••••" onInput={(e) => setPassword(e.currentTarget.value)}/>
                     </div>
-                    <div className="flex flex-col">
-                        <button disabled={isSubmitting} type="submit" className="text-start bg-blue-800 border-2 p-2 px-4.5 border-transparent text-white rounded-[10px] font-normal">
+                    <div className="flex flex-col pt-2">
+                        <button disabled={isSubmitting} type="submit" className="text-on-primary bg-primary p-2 px-4.5 rounded border border-transparent font-normal">
                             Sign in
                         </button>
+                    </div>
+                    <div className="flex flex-col pt-2">
+                        <span className={"text-muted text-sm"}>New to Projvia? <a href="/register" className={"underline text-primary"}> Create a new account?</a> </span>
                     </div>
                 </div>
             </form>
