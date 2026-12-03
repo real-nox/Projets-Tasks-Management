@@ -109,7 +109,7 @@ export default function RegisterFormComponent({setUsername, username, setEmail, 
             <form method="post" onSubmit={(e) => RegisterSubmit(e)}>
                 <div className="flex flex-col gap-3 w-[28vw]">
                     <div className="flex flex-col gap-3 w-[28vw] pb-4">
-                        <p className="text-4xl">Welcome register</p>
+                        <p className="font-head text-[70px]">Register</p>
                     </div>
                     {
                         errors.serverError && (
@@ -117,18 +117,17 @@ export default function RegisterFormComponent({setUsername, username, setEmail, 
                                 <p className="text-[12px] text-red-500">{errors.serverError}</p>
                             </div>
                         )}
-
                     <div className="flex flex-col gap-1">
-                        <label htmlFor="username">Username</label>
-                        <input id="username" className="rounded-[10px] border-gray-300 border p-2" type="text" placeholder="Rayane SIRRI" onInput={(e) => setUsername(e.currentTarget.value)}/>                   </div>
+                        <label htmlFor="username" className={"text-text font-body"}>Username</label>
+                        <input id="username" className="bg-surface rounded border border-border p-2 font-body" type="text" placeholder="Rayane SIRRI" onInput={(e) => setUsername(e.currentTarget.value)}/>                   </div>
                         {errors.usernameError && (<p className="text-[12px] text-red-500">{errors.usernameError}</p>)}
                     <div className="flex flex-col gap-1">
-                        <label htmlFor="email">Email</label>
-                        <input id="email" className="rounded-[10px] border-gray-300 border p-2" type="email" placeholder="rayane.sirri@uit.ac.ma" onInput={(e) => setEmail(e.currentTarget.value)}/>                   </div>
+                        <label htmlFor="email" className={"text-text font-body"}>Email</label>
+                        <input id="email" className="bg-surface rounded border border-border p-2 font-body" type="email" placeholder="rayane.sirri@uit.ac.ma" onInput={(e) => setEmail(e.currentTarget.value)}/>                   </div>
                         {errors.emailError && (<p className="text-[12px] text-red-500">{errors.emailError}</p>)}
                     <div className="flex flex-col gap-1">
-                        <label htmlFor="password">Password</label>
-                        <input id="password" className="rounded-[10px] border-gray-300 border p-2" type="password" placeholder="••••••••••••" onFocus={() => setShowPwdOptions(true)} onInput={(e) => passwordChecker(e.currentTarget.value)}/>
+                        <label htmlFor="password" className={"text-text font-body"}>Password</label>
+                        <input id="password" className="bg-surface rounded border border-border p-2 font-body" type="password" placeholder="••••••••••••" onFocus={() => setShowPwdOptions(true)} onInput={(e) => passwordChecker(e.currentTarget.value)}/>
                         {errors.passwordError && (<p className="text-[12px] text-red-500">{errors.passwordError}</p>)}
                     </div>
                     {showPwdOptions && (
@@ -150,12 +149,12 @@ export default function RegisterFormComponent({setUsername, username, setEmail, 
                     </ul>
                     )}
                     <div className="flex flex-col pt-1 pb-5">
-                        <button type="submit" className="bg-blue-800 border-2 p-2 px-4.5 border-transparent text-white rounded-[10px] font-normal cursor-pointer transition-colors duration-150 enabled:hover:bg-blue-700 disabled:opacity-70">
+                        <button type="submit" className="bg-primary rounded border p-2 px-4.5 border-transparent text-on-primary font-body cursor-pointer transition-colors duration-500 enabled:hover:bg-muted disabled:opacity-70">
                             Create account
                         </button>
                     </div>
                     <div className="flex flex-col gap-2 text-center">
-                        <span className="text-sm">Have an accout? <a href="/login" className="text-blue-500 underline">Sign up</a></span>
+                        <span className="text-sm text-muted">Have an accout? <a href="/login" className="text-text underline">Sign up</a></span>
                     </div>
                 </div>
             </form>

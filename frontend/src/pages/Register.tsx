@@ -8,7 +8,7 @@ export default function Register() {
     const [password, setPassword] = useState("")
 
     return (
-        <div className="h-screen flex justify-center items-center">
+        <div className="bg-bg h-screen flex justify-center items-center">
             <RegisterFormComponent
                 email={email}
                 password={password}
