@@ -17,3 +17,11 @@ export interface UserAuth {
     id_org: number,
     role: Role,
 }
+
+export interface Organizations {
+    id: number
+    name: string
+    slang: string
+    capital?: number
+    created_at: Date
+}
