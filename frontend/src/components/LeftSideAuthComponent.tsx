@@ -1,6 +1,6 @@
 export default function LeftSideAuthComponent() {
     return (
-        <div className="h-screen flex justify-center items-center w-1/2 bg-[#E2E8F0]">
+        <div className="h-screen flex justify-center items-center w-1/2">
             <p>Test hi</p>
         </div>
     )
