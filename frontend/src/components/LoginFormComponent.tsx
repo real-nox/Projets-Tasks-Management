@@ -53,7 +53,7 @@ export default function LoginFormComponent({setEmail, setPassword, email, passwo
                         <input id="password" className="bg-surface rounded border border-border p-2 font-body" required={true} type="password" placeholder="••••••••••••" onInput={(e) => setPassword(e.currentTarget.value)}/>
                     </div>
                     <div className="flex flex-col pt-2">
-                        <button disabled={isSubmitting} type="submit" className="text-on-primary bg-primary p-2 px-4.5 rounded border border-transparent font-normal">
+                        <button disabled={isSubmitting} type="submit" className="text-on-primary bg-primary p-2 px-4.5 rounded border border-transparent font-body cursor-pointer enabled:hover:bg-muted transition duration-500">
                             Sign in
                         </button>
                     </div>
