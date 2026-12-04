@@ -1,8 +1,30 @@
 import LineComponent from "./LineComponent.tsx";
+import {useState} from "react";
+import {createOrg} from "../api/organizationApi.ts";
+import * as React from "react";
+import {useNavigate} from "react-router-dom";
+import {useAuth} from "../hooks/UseAuth.tsx";
 
 export default function CreateOrganizationComponent() {
+    const {fetchMe} = useAuth()
+    const [name, setName] = useState<string>("")
+    const [slang, setSlang] = useState<string>("")
+    const navigate = useNavigate()
+    //const [errors, setErrors]
+
+    const submitCreateOrg = async (ev: React.FormEvent<HTMLFormElement>) => {
+        ev.preventDefault();
+        try {
+            await createOrg(name, slang);
+            await fetchMe()
+            navigate('/dashboard', { replace: true });
+        } catch (err) {
+            console.error("Error:", err);
+        }
+    };
+
     return (
-        <form method="post" className={"w-full"}>
+        <form method="post" className={"w-full"} onSubmit={(ev) => submitCreateOrg(ev)}>
             <div className={"flex flex-col h-full"}>
                 <div className={"flex flex-col justify-around p-5 m-2"}>
                     <h1 className={"text-[2rem] text-text font-head"}>
@@ -18,7 +40,7 @@ export default function CreateOrganizationComponent() {
                         <label className={"text-text"} htmlFor="nom">Name</label>
                     </div>
                     <div className={"w-full"}>
-                        <input type="text" id="nom" placeholder={"nom"} className={"bg-surface rounded border border-border p-2 font-body w-[95%]"}/>
+                        <input type="text" id="nom" placeholder={"nom"} className={"bg-surface rounded border border-border p-2 font-body w-[95%]"} onInput={(e) => setName(e.currentTarget.value)} />
                         <p>The name of your org</p>
                     </div>
                 </div>
@@ -28,7 +50,7 @@ export default function CreateOrganizationComponent() {
                         <label className={"text-text"} htmlFor="">Slang</label>
                     </div>
                     <div className={"w-full"}>
-                        <input type="text" placeholder={"slang"} className={"bg-surface rounded border border-border p-2 font-body w-[95%]"}/>
+                        <input type="text" placeholder={"slang"} className={"bg-surface rounded border border-border p-2 font-body w-[95%]"} onInput={(e) => setSlang(e.currentTarget.value)}/>
                         <p>The slang of your org</p>
                     </div>
                 </div>
