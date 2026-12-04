@@ -5,6 +5,7 @@ interface AuthContextType {
     user: UserAuth | null
     accessKey: string
     loading: boolean
+    fetchMe: () => Promise<UserAuth | null>
     register: (username: string, email: string, password: string) => Promise<{ success: boolean, error: string }>;
     login: (email: string, password: string) => Promise<{ success: boolean, error: string }>
     logout: () => Promise<void>
