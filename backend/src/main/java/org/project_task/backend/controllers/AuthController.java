@@ -5,7 +5,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import org.project_task.backend.dto.LoginDTO;
 import org.project_task.backend.dto.RegisterDTO;
 import org.project_task.backend.dto.UserResponse;
-import org.project_task.backend.entities.Users;
+import org.project_task.backend.entities.User;
 import org.project_task.backend.repositories.UserRepository;
 import org.project_task.backend.services.AuthService;
 import org.project_task.backend.services.JwtService;
@@ -35,7 +35,7 @@ public class AuthController {
         Claims claims = jwtService.parse(accessCookie);
         long idUser = jwtService.extractId(claims.getSubject());
         System.out.println(idUser);
-        Users u = userRepository.findUsersById(idUser).orElseThrow();
+        User u = userRepository.findUsersById(idUser).orElseThrow();
 
         System.out.println(u);
         /*id: number

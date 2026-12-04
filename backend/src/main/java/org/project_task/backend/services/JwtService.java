@@ -4,7 +4,7 @@ import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
-import org.project_task.backend.entities.Users;
+import org.project_task.backend.entities.User;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
@@ -27,7 +27,7 @@ public class JwtService {
         this.refreshExpirationTime = refreshExpirationTime;
     }
 
-    public String generateAccessToken(Users user) {
+    public String generateAccessToken(User user) {
         Instant now = Instant.now();
         return  Jwts.builder()
                 .subject(user.getId().toString())
@@ -38,7 +38,7 @@ public class JwtService {
                 .compact();
     }
 
-    public String generateRefreshToken(Users user) {
+    public String generateRefreshToken(User user) {
         Instant now = Instant.now();
         return Jwts.builder()
                 .subject(user.getId().toString())

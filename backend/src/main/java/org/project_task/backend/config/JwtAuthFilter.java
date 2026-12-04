@@ -2,6 +2,7 @@ package org.project_task.backend.config;
 
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
+import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.jspecify.annotations.NonNull;
@@ -29,20 +30,35 @@ public class JwtAuthFilter extends OncePerRequestFilter
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, @NonNull HttpServletResponse response, @NonNull FilterChain filterChain) throws ServletException, IOException {
-       String header = request.getHeader("Authorization");
-       if (header == null || !header.startsWith("Bearer ")) {
-           filterChain.doFilter(request, response);
-           return;
-       }
+        String uri = request.getRequestURI();
 
-       String token = header.substring(7);
+        if (uri.startsWith("/api/auth/")) {
+            filterChain.doFilter(request, response);
+            return;
+        }
+        Cookie[] cookies = request.getCookies();
+        String accessToken = "";
+
+        if (cookies == null) {
+            filterChain.doFilter(request, response);
+            return;
+        }
+
+        for (Cookie cookie : cookies) {
+            if ("ssid".equals(cookie.getName())) {
+                accessToken = cookie.getValue();
+                break;
+            }
+        }
+
        try {
-           String username = jwtService.extractUsername(token);
+           String username = jwtService.extractUsername(accessToken);
 
+           System.out.println(username);
            if (username != null && SecurityContextHolder.getContext().getAuthentication() == null) {
                UserDetails user = userDetailsService.loadUserByUsername(username);
-
-               if (jwtService.isValid(token, user)) {
+               System.out.println(user);
+               if (jwtService.isValid(accessToken, user)) {
                    var auth = new UsernamePasswordAuthenticationToken(
                            user, null, user.getAuthorities()
                    );
@@ -51,7 +67,8 @@ public class JwtAuthFilter extends OncePerRequestFilter
                }
            }
        } catch (Exception e) {
-           return;
+           System.out.println(e.getMessage());
+           SecurityContextHolder.clearContext();
        }
 
        filterChain.doFilter(request, response);

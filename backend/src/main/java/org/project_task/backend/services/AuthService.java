@@ -2,7 +2,7 @@ package org.project_task.backend.services;
 
 import jakarta.servlet.http.HttpServletResponse;
 import org.project_task.backend.dto.AuthResponseDTO;
-import org.project_task.backend.entities.Users;
+import org.project_task.backend.entities.User;
 import org.project_task.backend.repositories.UserRepository;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -31,7 +31,7 @@ public class AuthService {
     }
 
     public ResponseEntity<?> loginUserService(HttpServletResponse response, String email, String password) {
-        Users user = userRepository.findUsersByEmail(email).orElseGet(() -> null);
+        User user = userRepository.findUsersByEmail(email).orElseGet(() -> null);
 
         if (user == null) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", "Email/Password inccorrect"));
@@ -58,7 +58,7 @@ public class AuthService {
                     .body(Map.of("error", "Username already taken!"));
         }
 
-        Users user = new Users();
+        User user = new User();
         user.setEmail(email);
         user.setUsername(username);
         user.setPassword(passwordEncoder.encode(password));
@@ -67,7 +67,7 @@ public class AuthService {
         return createCookies(response, user);
     }
 
-    public ResponseEntity<?> createCookies(HttpServletResponse response, Users user) {
+    public ResponseEntity<?> createCookies(HttpServletResponse response, User user) {
 
         var accessToken = jwtService.generateAccessToken(user);
         var refreshToken = jwtService.generateRefreshToken(user);
