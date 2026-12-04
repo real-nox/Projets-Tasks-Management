@@ -5,9 +5,12 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.hibernate.annotations.ColumnDefault;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.DialectOverride;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
+import java.time.Instant;
 import java.time.OffsetDateTime;
 import java.util.Collection;
 import java.util.List;
@@ -29,15 +32,15 @@ public class User implements UserDetails {
     @Column(nullable = false)
     private String password;
 
-    @ColumnDefault("now()")
-    @Column(name = "created_at", nullable = false)
-    private OffsetDateTime createdAt;
+    @CreationTimestamp
+    @Column(name = "created_at", nullable = false, updatable = false)
+    private Instant createdAt;
 
     @Column(name = "id_org")
     private Long idOrg;
 
-    @Column(name = "role", nullable = false)
-    private String role;
+    @Column(name = "role")
+    private String role = "EMPLOYEE";
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
