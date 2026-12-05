@@ -1,6 +1,6 @@
-import LoginFormComponent from "../components/LoginFormComponent.tsx";
+import LoginFormComponent from "../components/auth/LoginFormComponent.tsx";
 import {useState} from "react";
-import LeftSideAuthComponent from "../components/LeftSideAuthComponent.tsx";
+import LeftSideAuthComponent from "../components/auth/LeftSideAuthComponent.tsx";
 
 export default function LoginPage() {
     const [email, setEmail] = useState<string>("");

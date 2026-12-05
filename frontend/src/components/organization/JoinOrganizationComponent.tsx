@@ -1,4 +1,4 @@
-import LineComponent from "./LineComponent.tsx";
+import LineComponent from "../layout/LineComponent.tsx";
 
 export default function JoinOrganizationComponent() {
     return (

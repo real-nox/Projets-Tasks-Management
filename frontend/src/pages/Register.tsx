@@ -1,6 +1,6 @@
-import RegisterFormComponent from "../components/RegisterFormComponent.tsx";
+import RegisterFormComponent from "../components/auth/RegisterFormComponent.tsx";
 import {useState} from "react";
-import LeftSideAuthComponent from "../components/LeftSideAuthComponent.tsx";
+import LeftSideAuthComponent from "../components/auth/LeftSideAuthComponent.tsx";
 
 export default function Register() {
     const [username, setUsername] = useState("")

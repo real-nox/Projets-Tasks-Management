@@ -1,7 +1,7 @@
 import {type SubmitEvent, useState} from "react"
 import { Circle, CircleCheck } from "lucide-react";
-import type {PasswordRestrictions, PasswordRules} from "../types/PasswordInterfaces.ts";
-import {useAuth} from "../hooks/UseAuth.tsx";
+import type {PasswordRestrictions, PasswordRules} from "../../types/PasswordInterfaces.ts";
+import {useAuth} from "../../hooks/UseAuth.tsx";
 import {Navigate} from "react-router-dom";
 
 const passwordRules : PasswordRules[] = [

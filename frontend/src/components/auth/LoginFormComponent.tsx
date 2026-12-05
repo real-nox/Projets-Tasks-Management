@@ -1,5 +1,5 @@
 import {type SubmitEvent, useState} from "react"
-import {useAuth} from "../hooks/UseAuth.tsx";
+import {useAuth} from "../../hooks/UseAuth.tsx";
 import {Navigate} from "react-router-dom";
 
 export default function LoginFormComponent({setEmail, setPassword, email, password}: {

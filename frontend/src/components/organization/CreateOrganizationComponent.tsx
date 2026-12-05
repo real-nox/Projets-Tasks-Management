@@ -1,9 +1,9 @@
-import LineComponent from "./LineComponent.tsx";
+import LineComponent from "../layout/LineComponent.tsx";
 import {useState} from "react";
-import {createOrg} from "../api/organizationApi.ts";
+import {createOrg} from "../../api/organizationApi.ts";
 import * as React from "react";
 import {useNavigate} from "react-router-dom";
-import {useAuth} from "../hooks/UseAuth.tsx";
+import {useAuth} from "../../hooks/UseAuth.tsx";
 
 export default function CreateOrganizationComponent() {
     const {fetchMe} = useAuth()

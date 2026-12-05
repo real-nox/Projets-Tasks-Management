@@ -1,7 +1,7 @@
 import {Circle, CircleDot} from "lucide-react";
 import {useState} from "react";
-import CreateOrganizationComponent from "../../components/CreateOrganizationComponent.tsx";
-import JoinOrganizationComponent from "../../components/JoinOrganizationComponent.tsx";
+import CreateOrganizationComponent from "../components/organization/CreateOrganizationComponent.tsx";
+import JoinOrganizationComponent from "../components/organization/JoinOrganizationComponent.tsx";
 
 export default function SetupOrganization() {
     const [choice, setChoice] = useState<"create" | "join">("create")
