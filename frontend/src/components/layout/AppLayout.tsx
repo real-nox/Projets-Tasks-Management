@@ -3,7 +3,7 @@ import LeftBarComponent from "./LeftBarComponent.tsx";
 import TopBarComponent from "./TopBarComponent.tsx";
 
 export default function AppLayout() {
-    //todo : add topbar
+    //todo : check if org exists, if true then continue else return 404 page
 
     return (
         <div className={"bg-bg h-screen w-screen"}>

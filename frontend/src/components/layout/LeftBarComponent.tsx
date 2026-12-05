@@ -1,43 +1,44 @@
 import type {listBarOptions} from "../../types/GlobalTypes.ts";
 import {useAuth} from "../../hooks/UseAuth.tsx";
-import {NavLink} from "react-router-dom";
+import {NavLink, useParams} from "react-router-dom";
 import {Bell, BriefcaseBusiness, Building, ClipboardCheck, HomeIcon, Settings, UserGroup} from "lucide-react";
 import LineComponent from "./LineComponent.tsx";
 
 export default function LeftBarComponent() {
     const {user} = useAuth()
+    const {slang} = useParams<{ slang: string }>();
 
     const RoleOption: listBarOptions[] = [
         {
             id: "overview",
             label: "Overview",
             icon: <HomeIcon/>,
-            to: "/",
+            to: `/${slang}/dashboard`,
             roles: ["employee", "admin", "manager", "owner"]
         },
         {
             id: "projects",
             label: "Projects",
             icon: <BriefcaseBusiness/>,
-            to: "/projects",
+            to: `/${slang}/projects`,
             roles: ["employee", "owner", "manager", "admin"]
         },
         {
             id: "tasks",
             label: "Tasks",
-            to: "/tasks",
+            to: `/${slang}/tasks`,
             icon: <ClipboardCheck/>,
             roles: ["employee", "owner", "manager", "admin"]
         },
         {
             id: "notifications",
-            label: "Admin",
-            to: "/notifications",
+            label: "Notifications",
+            to: `/${slang}/notifications`,
             icon: <Bell/>,
             roles: ["employee", "admin", "manager", "owner"]
         },
-        {id: "manager", label: "Team", to: "/team", icon: <UserGroup/>, roles: ["manager", "admin", "owner"]},
-        {id: "owner", label: "Organization", icon: <Building/>, to: "/organization/settings", roles: ["owner"]},
+        {id: "manager", label: "Team", to: `/${slang}/team`, icon: <UserGroup/>, roles: ["manager", "admin", "owner"]},
+        {id: "owner", label: "Organization", icon: <Building/>, to: `/${slang}/organization/settings`, roles: ["owner"]},
     ]
 
     return (
@@ -45,7 +46,7 @@ export default function LeftBarComponent() {
             className="group bg-surface w-18 hover:w-56 h-full border-r border-border p-3 flex flex-col gap-1.5 transition-[width] duration-200 overflow-hidden">
             {
                 RoleOption.filter((item) =>
-                    item.roles.includes(user?.role?.toLowerCase() ?? "employee")
+                    item.roles.includes(user?.role ? user.role.toLowerCase() : "employee")
                 ).map((item) => (
                     <NavLink
                         key={item.id}
@@ -67,7 +68,7 @@ export default function LeftBarComponent() {
             <LineComponent/>
             <NavLink
                 key={"settings"}
-                to={"/me/settings"}
+                to={`me/settings`}
                 className={({isActive}) =>
                     `w-full px-3 py-2 rounded font-body text-sm transition-colors flex items-center gap-3 overflow-hidden ${
                         isActive

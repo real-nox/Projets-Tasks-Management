@@ -25,9 +25,16 @@ function App() {
                     <Route path={"/:slang"} element={<AppLayout/>}>
                         <Route index path="dashboard" element={<Dashboard />} />
                         <Route path='projects' element={<Dashboard/>}/>
-                        <Route path='*' element={<Dashboard/>}/>
+                        <Route path='tasks' element={<Dashboard/>}/>
+                        <Route path='notifications' element={<Dashboard/>}/>
+                        <Route path='team' element={<Dashboard/>}/>
+                        <Route path='organization' element={<Dashboard/>}/>
+                        <Route path='organization/settings' element={<Dashboard/>}/>
+                        <Route path='me/settings' element={<Dashboard/>}/>
                     </Route>
                 </Route>
+
+                <Route path='*' element={<div>ERROR 404</div>}/>
             </Routes>
         </ThemeProvider>
     )
