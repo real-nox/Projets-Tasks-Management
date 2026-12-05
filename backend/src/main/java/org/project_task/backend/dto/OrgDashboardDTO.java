@@ -1,4 +1,6 @@
 package org.project_task.backend.dto;
 
-public record OrgDashboardDTO(Long id, String name, String slang, String role) {
+import java.time.Instant;
+
+public record OrgDashboardDTO(Long id, String name, String slang, String role, Instant created_at) {
 }

@@ -7,8 +7,7 @@ export const createOrg = async (name: string, slang: string) => {
         const result = await orgAPI.post("/create", {name, slang});
         return result.data;
     } catch (error: any) {
-        // Pass the actual error so the caller can handle it
-        throw error;  // or: return Promise.reject(error);
+        throw error;
     }
 };
 

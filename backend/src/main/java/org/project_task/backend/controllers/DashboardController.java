@@ -44,7 +44,8 @@ public class DashboardController {
                         r.getOrganization().getId(),
                         r.getOrganization().getName(),
                         r.getOrganization().getSlang(),
-                        r.getRole().name()
+                        r.getRole().name(),
+                        r.getCreatedAt()
                 ))
                 .toList();
 
