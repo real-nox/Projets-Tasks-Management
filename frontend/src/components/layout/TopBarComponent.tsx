@@ -2,9 +2,12 @@ import {useEffect, useState} from "react";
 import {useAuth} from "../../hooks/UseAuth.tsx";
 import type {Organizations} from "../../types/GlobalTypes.ts";
 import {getOrg} from "../../api/organizationApi.ts";
+import {useTheme} from "../../hooks/UseTheme.tsx";
+import {Moon, Sun} from "lucide-react";
 
 export default function TopBarComponent() {
     const {logout} = useAuth()
+    const {toggleTheme, theme} = useTheme()
     const [organizations, setOrganizations] = useState<Organizations[] | null>(null)
 
     const getOrgs = async () => {
@@ -30,6 +33,11 @@ export default function TopBarComponent() {
                     }
                 </select>
 
+            </div>
+            <div>
+                {
+                    theme === "light" ? <Moon size={30} className={"text-text"} onClick={toggleTheme}/> : <Sun size={30} className={"text-text"} onClick={toggleTheme}/>
+                }
             </div>
             <button onClick={logout}>Logout</button>
         </div>
