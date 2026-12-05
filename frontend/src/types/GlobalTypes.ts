@@ -25,3 +25,5 @@ export interface Organizations {
     capital?: number
     created_at: Date
 }
+
+export type status = "loading" | "error" | "anonymous" | "authenticated"
