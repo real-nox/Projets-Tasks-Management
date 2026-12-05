@@ -1,6 +1,6 @@
-import { type ReactNode, useCallback, useEffect, useState} from "react";
+import {type ReactNode, useCallback, useEffect, useMemo, useState} from "react";
 import axios from "axios";
-import type {UserAuth} from "../types/GlobalTypes.ts";
+import type {status, UserAuth} from "../types/GlobalTypes.ts";
 import { AuthContext } from "../hooks/UseAuth.tsx";
 
 let accessToken: string | null = null
@@ -19,20 +19,32 @@ const getError = (err: unknown, fallback: string) =>
 export default function AuthProvider({ children }: { children : ReactNode }) {
     const [accessKey, setAccessKey] = useState<string | null>(null)
     const [user, setUser] = useState<UserAuth | null>(null)
-    const [loading, setLoading] = useState(true)
+    const [status, setStatus] = useState<status>("loading")
 
     //Fetch current user
     const fetchMe = useCallback(async () => {
-        const { data } = await api.post<UserAuth>("/auth/me")
-        setUser(data)
-        return data
-    }, [])
+        setStatus("loading");
+        try {
+            const { data, status } = await api.post<UserAuth>("/auth/me")
+            setUser(data)
+            if (data) {
+                setUser(data);
+                setStatus("authenticated");
+            } else if (status === 401 || status === 403) {
+                setUser(null);
+                setStatus("anonymous");
+            } else {
+                setStatus("error");
+            }
+        } catch {
+            setStatus("error");
+            setUser(null);
+        }
+    }, []);
 
     //Refresh
     useEffect(() => {
-        fetchMe()
-            .catch(() => setUser(null))
-            .finally(() => setLoading(false))
+        fetchMe();
     }, [fetchMe])
 
 
@@ -88,8 +100,13 @@ export default function AuthProvider({ children }: { children : ReactNode }) {
         return
     }, [])
 
+    const value = useMemo(
+        () => ({ status, user, accessKey, register, login, logout, fetchMe }),
+        [status, user, accessKey, register, login, logout, fetchMe]
+    );
+
     return (
-        <AuthContext.Provider value={{ user, accessKey: accessKey ?? "", loading, register, login, logout, fetchMe }}>
+        <AuthContext.Provider value={value}>
             {children}
         </AuthContext.Provider>
     );
