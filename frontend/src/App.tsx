@@ -4,6 +4,7 @@ import Register from "./pages/Register.tsx";
 import {ProtectedRoute} from "./routes/ProtectedRoutes.tsx";
 import SetupOrganization from "./pages/SetupOrganization.tsx";
 import Dashboard from "./pages/Dashboard.tsx";
+import AppLayout from "./components/layout/AppLayout.tsx";
 
 function App() {
   return (
@@ -11,12 +12,14 @@ function App() {
             <Route path={'/login'} element={<LoginPage />}/>
             <Route path={'/register'} element={<Register />} />
 
-          <Route element={<ProtectedRoute allowNoOrg roles={undefined}/>}>
+          <Route element={<ProtectedRoute allowNoOrg/>}>
               <Route path={'/new'} element={<SetupOrganization />} />
           </Route>
 
-              <Route element={<ProtectedRoute roles={undefined} />}>
-                  <Route path={'/dashboard'} element={<Dashboard />} />
+              <Route element={<ProtectedRoute />}>
+                  <Route element={<AppLayout />}>
+                    <Route index path={'/'} element={<Dashboard />} />
+                  </Route>
               </Route>
 
 
