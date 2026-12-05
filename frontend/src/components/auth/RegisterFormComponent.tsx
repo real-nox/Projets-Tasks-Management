@@ -40,7 +40,7 @@ export default function RegisterFormComponent({setUsername, username, setEmail, 
     password: string,
     username: string
 }) {
-    const { register, loading, user } = useAuth()
+    const { register, user } = useAuth()
     const [showPwdOptions, setShowPwdOptions] = useState<boolean>(false)
     const [pwdRestrictions, setPwdRestrictions] = useState<PasswordRestrictions>({
         hasUpperCase: false,
@@ -100,8 +100,7 @@ export default function RegisterFormComponent({setUsername, username, setEmail, 
         }
     }
 
-    if (loading) return null
-    if (user) return <Navigate to={user.id_org ? "/dashboard" : "/new"} replace />
+    if (user) return <Navigate to={user.id_org ? "/" : "/new"} replace />
 
     return (
         <div className="h-screen flex justify-center items-center w-1/2">
@@ -109,26 +108,26 @@ export default function RegisterFormComponent({setUsername, username, setEmail, 
             <form method="post" onSubmit={(e) => RegisterSubmit(e)}>
                 <div className="flex flex-col gap-3 w-[28vw]">
                     <div className="flex flex-col gap-3 w-[28vw] pb-4">
-                        <p className="font-head text-[70px]">Register</p>
+                        <p className="font-head text-[70px] text-text">Register</p>
                     </div>
                     {
                         errors.serverError && (
                             <div className="flex flex-col gap-1">
-                                <p className="text-[12px] text-red-500">{errors.serverError}</p>
+                                <p className="text-[12px] text-danger font-head">{errors.serverError}</p>
                             </div>
                         )}
                     <div className="flex flex-col gap-1">
                         <label htmlFor="username" className={"text-text font-body"}>Username</label>
-                        <input id="username" className="bg-surface rounded border border-border p-2 font-body" type="text" placeholder="Rayane SIRRI" onInput={(e) => setUsername(e.currentTarget.value)}/>                   </div>
-                        {errors.usernameError && (<p className="text-[12px] text-red-500">{errors.usernameError}</p>)}
+                        <input id="username" className="text-muted bg-surface rounded border border-border p-2 font-body" type="text" placeholder="Rayane SIRRI" onInput={(e) => setUsername(e.currentTarget.value)}/>                   </div>
+                        {errors.usernameError && (<p className="text-[12px] text-danger">{errors.usernameError}</p>)}
                     <div className="flex flex-col gap-1">
                         <label htmlFor="email" className={"text-text font-body"}>Email</label>
-                        <input id="email" className="bg-surface rounded border border-border p-2 font-body" type="email" placeholder="rayane.sirri@uit.ac.ma" onInput={(e) => setEmail(e.currentTarget.value)}/>                   </div>
-                        {errors.emailError && (<p className="text-[12px] text-red-500">{errors.emailError}</p>)}
+                        <input id="email" className="text-muted bg-surface rounded border border-border p-2 font-body" type="email" placeholder="rayane.sirri@uit.ac.ma" onInput={(e) => setEmail(e.currentTarget.value)}/>                   </div>
+                        {errors.emailError && (<p className="text-[12px] text-danger">{errors.emailError}</p>)}
                     <div className="flex flex-col gap-1">
                         <label htmlFor="password" className={"text-text font-body"}>Password</label>
-                        <input id="password" className="bg-surface rounded border border-border p-2 font-body" type="password" placeholder="••••••••••••" onFocus={() => setShowPwdOptions(true)} onInput={(e) => passwordChecker(e.currentTarget.value)}/>
-                        {errors.passwordError && (<p className="text-[12px] text-red-500">{errors.passwordError}</p>)}
+                        <input id="password" className="text-muted bg-surface rounded border border-border p-2 font-body" type="password" placeholder="••••••••••••" onFocus={() => setShowPwdOptions(true)} onInput={(e) => passwordChecker(e.currentTarget.value)}/>
+                        {errors.passwordError && (<p className="text-[12px] text-danger">{errors.passwordError}</p>)}
                     </div>
                     {showPwdOptions && (
                     <ul className="space-y-1.5 text-sm">
@@ -138,7 +137,7 @@ export default function RegisterFormComponent({setUsername, username, setEmail, 
                                     const Icon = isMet ? CircleCheck : Circle
                                     return (
                                         <li key={i}
-                                            className={`flex items-center gap-2 transition-colors ${ isMet ? "text-emerald-600" : "text-muted-foreground"}`}
+                                            className={`flex items-center gap-2 transition-colors ${ isMet ? "text-success" : "text-muted"}`}
                                         >
                                             <Icon className="h-4 w-4 shrink-0" aria-hidden="true"/>
                                             <span>{rule.label}</span>

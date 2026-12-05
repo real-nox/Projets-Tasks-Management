@@ -34,14 +34,7 @@
     animation: auth-draw 2.8s ease-in-out infinite;
 }
 
-.auth-loader__line {
-    stroke: var(--accent);
-    stroke-width: 2;
-    animation: auth-under 2.8s ease-in-out infinite;
-}
-
-.auth-loader__sig.is-still,
-.auth-loader__line.is-still {
+.auth-loader__sig.is-still {
     animation: none;
     stroke-dashoffset: 0;
 }
