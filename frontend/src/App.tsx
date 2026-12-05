@@ -19,6 +19,8 @@ function App() {
               <Route element={<ProtectedRoute />}>
                   <Route element={<AppLayout />}>
                     <Route index path={'/'} element={<Dashboard />} />
+                      <Route path={'/projects'} element={<Dashboard />} />
+                      <Route path={'*'} element={<Dashboard />} />
                   </Route>
               </Route>
 
