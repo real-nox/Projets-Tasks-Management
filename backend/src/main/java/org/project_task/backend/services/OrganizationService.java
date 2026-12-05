@@ -1,5 +1,6 @@
 package org.project_task.backend.services;
 
+import org.project_task.backend.dto.OrgDashboardDTO;
 import org.project_task.backend.dto.OrganizationResponseDTO;
 import org.project_task.backend.entities.Organization;
 import org.project_task.backend.entities.OrganizationUser;
@@ -13,6 +14,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 public class OrganizationService {
@@ -28,8 +31,7 @@ public class OrganizationService {
 
 
     public ResponseEntity<OrganizationResponseDTO> createOrganizationService(String orgName, String orgSlang, @AuthenticationPrincipal UserDetails details) {
-        long userId = Long.parseLong(details.getUsername());
-        User current_user = userRepository.findUsersById(userId).orElse(null);
+        User current_user = getUser(details);
 
         if (current_user == null) {
             return ResponseEntity.badRequest().build();
@@ -52,4 +54,35 @@ public class OrganizationService {
         return ResponseEntity.status(HttpStatus.CREATED).body(new OrganizationResponseDTO("true", ""));
     }
 
+    public ResponseEntity<?> getOrganizationsService(@AuthenticationPrincipal UserDetails details) {
+        User current_user = getUser(details);
+
+        System.out.println(current_user);
+        if (current_user == null) {
+            return  ResponseEntity.notFound().build();
+        }
+
+        List<OrgDashboardDTO> organizationUserList = organizationUserRepository.findByUser(current_user)
+                .stream()
+                .map(r -> new OrgDashboardDTO(
+                        r.getOrganization().getId(),
+                        r.getOrganization().getName(),
+                        r.getOrganization().getSlang(),
+                        r.getRole().name(),
+                        r.getCreatedAt()
+                ))
+                .toList();
+
+        if (organizationUserList.isEmpty()) {
+            return  ResponseEntity.notFound().build();
+        }
+
+        System.out.println(organizationUserList);
+        return ResponseEntity.ok(organizationUserList);
+    }
+
+    public User getUser(@AuthenticationPrincipal UserDetails details) {
+        long user_id = Long.parseLong(details.getUsername());
+        return userRepository.findUsersById(user_id).orElse(null);
+    }
 }
