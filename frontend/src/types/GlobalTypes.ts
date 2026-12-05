@@ -1,3 +1,5 @@
+import React from "react";
+
 export type Role = "owner" | "admin" | "manager" | "employee"
 
 export interface Users {
@@ -27,3 +29,11 @@ export interface Organizations {
 }
 
 export type status = "loading" | "error" | "anonymous" | "authenticated"
+
+export interface listBarOptions {
+    id: string,
+    label: string;
+    icon: React.ReactNode
+    to: string,
+    roles: Role[]
+}
