@@ -1,5 +1,6 @@
 package org.project_task.backend.services;
 
+import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletResponse;
 import org.project_task.backend.dto.AuthResponseDTO;
 import org.project_task.backend.entities.User;
@@ -13,6 +14,7 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.net.CookieManager;
 import java.time.Duration;
 import java.util.Map;
 
@@ -65,6 +67,29 @@ public class AuthService {
         userRepository.save(user);
 
         return createCookies(response, user);
+    }
+
+    public ResponseEntity<?> logoutUserService(HttpServletResponse response) {
+        CookieManager cookieManager = new CookieManager();
+
+        cookieManager.getCookieStore().removeAll();
+
+        response.addHeader(HttpHeaders.SET_COOKIE, expireCookies("ssid").toString());
+        response.addHeader(HttpHeaders.SET_COOKIE, expireCookies("ssidR").toString());
+
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body(Map.of("success", true, "error", "null"));
+    }
+
+    public ResponseCookie expireCookies(String name) {
+        return ResponseCookie.from(name, "")
+                .httpOnly(true)
+                .secure(true)
+                .path("/")
+                .sameSite("Lax")
+                .maxAge(0)
+                .build();
     }
 
     public ResponseEntity<?> createCookies(HttpServletResponse response, User user) {
