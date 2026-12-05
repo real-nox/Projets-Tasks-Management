@@ -9,6 +9,7 @@ import org.project_task.backend.entities.enums.ROLES;
 import org.project_task.backend.repositories.OrganizationRepository;
 import org.project_task.backend.repositories.OrganizationUserRepository;
 import org.project_task.backend.repositories.UserRepository;
+import org.project_task.backend.services.OrganizationService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -18,42 +19,14 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api/organization")
 public class OrganizationController {
-    private final OrganizationRepository organizationRepository;
-    private final UserRepository userRepository;
-    private final OrganizationUserRepository organizationUserRepository;
+    private final OrganizationService organizationService;
 
-    public OrganizationController(OrganizationRepository organizationRepository, UserRepository userRepository, OrganizationUserRepository organizationUserRepository) {
-        this.organizationRepository =  organizationRepository;
-        this.userRepository = userRepository;
-        this.organizationUserRepository = organizationUserRepository;
+    public OrganizationController(OrganizationService organizationService) {
+        this.organizationService = organizationService;
     }
 
     @PostMapping("/create")
     public ResponseEntity<OrganizationResponseDTO> createOrganization(@RequestBody CreateOrganizationDTO requestBody, @AuthenticationPrincipal UserDetails details) {
-        long userId = Long.parseLong(details.getUsername());
-        User current_user = userRepository.findUsersById(userId).orElse(null);
-
-        if (current_user == null) {
-            return  ResponseEntity.badRequest().build();
-        }
-
-        String orgName = requestBody.name();
-        String orgSlang = requestBody.slang();
-
-        Organization newOrg = new Organization();
-        newOrg.setName(orgName);
-        newOrg.setSlang(orgSlang);
-        newOrg = organizationRepository.save(newOrg);
-
-        System.out.println(current_user);
-        OrganizationUser organization = new OrganizationUser();
-        organization.setOrganization(newOrg);
-        organization.setUser(current_user);
-        organization.setRole(ROLES.OWNER);
-
-        organizationUserRepository.save(organization);
-
-        System.out.println(current_user + " " + newOrg);
-        return ResponseEntity.status(HttpStatus.CREATED).body(new OrganizationResponseDTO("true", ""));
+        return organizationService.createOrganizationService(requestBody.name(), requestBody.slang(), details);
     }
 }
