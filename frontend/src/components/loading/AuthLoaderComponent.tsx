@@ -4,7 +4,7 @@ import "../../public/authLoader.css";
 const STEPS = ["Checking session", "Loading workspace", "Almost there"];
 
 export default function AuthLoader({ error = false, onRetry, stepMs = 2800, timeoutMs = 10000 }:
-{error: boolean, onRetry: () => Promise<void>, stepMs: number, timeoutMs: number}) {
+{error?: boolean, onRetry?: () => Promise<void>, stepMs?: number, timeoutMs?: number}) {
     const [step, setStep] = useState(0);
     const [slow, setSlow] = useState(false);
 
