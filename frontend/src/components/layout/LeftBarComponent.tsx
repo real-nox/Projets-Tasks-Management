@@ -42,7 +42,7 @@ export default function LeftBarComponent() {
 
     return (
         <aside
-            className="group bg-surface w-18 hover:w-56 h-full border-r border-border p-3 flex flex-col gap-1.5 transition-all duration-200 overflow-hidden">
+            className="group bg-surface w-18 hover:w-56 h-full border-r border-border p-3 flex flex-col gap-1.5 transition-[width] duration-200 overflow-hidden">
             {
                 RoleOption.filter((item) =>
                     item.roles.includes(user?.role?.toLowerCase() ?? "employee")
