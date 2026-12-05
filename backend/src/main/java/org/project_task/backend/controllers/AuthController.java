@@ -36,7 +36,7 @@ public class AuthController {
         this.organizationUserRepository = organizationUserRepository;
     }
 
-    @PostMapping("/me")
+    @GetMapping("/me")
     public ResponseEntity<UserResponse> getUser(@CookieValue("ssid") String accessCookie) {
         System.out.println(accessCookie);
         Claims claims = jwtService.parse(accessCookie);
@@ -44,6 +44,7 @@ public class AuthController {
         System.out.println(idUser);
         User u = userRepository.findUsersById(idUser).orElseThrow();
 
+        // TODO: Order by visited_at
         List<OrganizationUser> organizationUserList = organizationUserRepository.findByUser(u).stream()
                 .sorted(Comparator.comparing(OrganizationUser::getCreatedAt).reversed()).collect(Collectors.toList());
 
@@ -71,6 +72,11 @@ public class AuthController {
         String password = requestBody.password();
 
         return authService.loginUserService(response, email, password);
+    }
+
+    @PostMapping("/logout")
+    public ResponseEntity<?> logoutUser(HttpServletResponse response) {
+        return authService.logoutUserService(response);
     }
 
     @PostMapping("/register")
