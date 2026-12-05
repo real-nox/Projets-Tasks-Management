@@ -1,0 +1,73 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Projvia",
+    "description": "Platform Saas of project/task management",
+    "version": "1.0.0"
+  },
+  "host": "http://localhost:5000",
+  "schemes": [
+    "http"
+  ],
+  "paths": {
+    "/api/auth/me": {
+      "get": {
+        "summary": "Get current user",
+        "description": "Returns the authenticated user with their primary organization",
+        "parameters": [
+          {
+            "in": "cookie",
+            "name": "ssid",
+            "description": "JWT token cookie 7 days",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "User found with an organization",
+            "schema": {
+              "$ref": "#/definitions/Auth"
+            }
+          },
+          "404": {
+            "description": "User or Organizations not found"
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "Auth": {
+      "type": "object",
+      "required": [
+        "username",
+        "email",
+        "password"
+      ],
+      "properties": {
+        "id": {
+          "type": "number",
+          "example": 1
+        },
+        "username": {
+          "type": "string",
+          "example": "Rayane SIRRI"
+        },
+        "email": {
+          "type": "string",
+          "example": "rayane.sirri@uit.ac.ma"
+        },
+        "id_org": {
+          "type": "number",
+          "example": 15
+        },
+        "roles": {
+          "type": "string",
+          "example": "OWNER"}
+      }
+    }
+  }
+}
