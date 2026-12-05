@@ -1,30 +1,26 @@
-import {BrowserRouter, Routes, Route } from 'react-router'
+import {Routes, Route } from 'react-router'
 import LoginPage from "./pages/Login.tsx";
 import Register from "./pages/Register.tsx";
-import {ProtectedRoutes, RequireNoOrg, RequireOrg} from "./components/ProtectedRoutes.tsx";
+import {ProtectedRoute} from "./routes/ProtectedRoutes.tsx";
 import SetupOrganization from "./pages/SetupOrganization.tsx";
 import Dashboard from "./pages/Dashboard.tsx";
-import PublicRoutes from "./components/PublicRoutes.tsx";
 
 function App() {
   return (
-    <BrowserRouter>
       <Routes>
-          <Route element={<PublicRoutes />}>
             <Route path={'/login'} element={<LoginPage />}/>
             <Route path={'/register'} element={<Register />} />
+
+          <Route element={<ProtectedRoute allowNoOrg roles={undefined}/>}>
+              <Route path={'/new'} element={<SetupOrganization />} />
           </Route>
-          <Route element={<ProtectedRoutes />}>
-              <Route element={<RequireNoOrg />}>
-                  <Route path={'/new'} element={<SetupOrganization />} />
-              </Route>
-              <Route element={<RequireOrg />}>
+
+              <Route element={<ProtectedRoute roles={undefined} />}>
                   <Route path={'/dashboard'} element={<Dashboard />} />
               </Route>
 
-          </Route>
+
       </Routes>
-    </BrowserRouter>
   )
 }
 

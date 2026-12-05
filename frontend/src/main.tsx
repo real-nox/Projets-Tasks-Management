@@ -1,10 +1,16 @@
-import { createRoot } from 'react-dom/client'
+import React from "react"
+import {createRoot} from 'react-dom/client'
 import App from './App.tsx'
-import './public/index.css';
 import AuthProvider from "./context/AuthContext.tsx";
+import {BrowserRouter} from "react-router-dom";
+import './public/index.css';
 
 createRoot(document.getElementById('root')!).render(
-  <AuthProvider>
-    <App />
-  </AuthProvider>,
+    <React.StrictMode>
+        <BrowserRouter>
+            <AuthProvider>
+                <App/>
+            </AuthProvider>
+        </BrowserRouter>
+    </React.StrictMode>,
 )
