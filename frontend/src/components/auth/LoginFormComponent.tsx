@@ -8,7 +8,7 @@ export default function LoginFormComponent({setEmail, setPassword, email, passwo
     email: string,
     password: string
 }) {
-    const { login, user, loading } = useAuth()
+    const { login, user } = useAuth()
 
     const [error, setError] = useState<string>()
     const [isSubmitting, setIsSubmitting] = useState(false)
@@ -30,15 +30,14 @@ export default function LoginFormComponent({setEmail, setPassword, email, passwo
         }
     }
 
-    if (loading) return null
-    if (user) return <Navigate to={user.id_org ? "/dashboard" : "/new"} replace />
+    if (user) return <Navigate to={user.id_org ? "/" : "/new"} replace />
 
     return (
         <div className="h-screen flex justify-center items-center w-1/2">
             <form method="post" onSubmit={(e) => LoginSubmit(e)}>
                 <div className="flex flex-col gap-3 w-[28vw]">
                     <div className="flex flex-col gap-2">
-                        <h1 className={"font-head text-[70px]"}>Login In</h1>
+                        <h1 className={"font-head text-[70px] text-text"}>Login In</h1>
                     </div>
                     { error && (
                         <div className="flex flex-col gap-1 text-center">
@@ -47,10 +46,10 @@ export default function LoginFormComponent({setEmail, setPassword, email, passwo
                     )}
                     <div className="flex flex-col gap-2">
                         <label htmlFor="email" className={"text-text font-body"}>Email</label>
-                        <input id="email" className="bg-surface rounded border border-border p-2 font-body" type="email" placeholder="rayane.sirri@uit.ac.ma" onInput={(e) => setEmail(e.currentTarget.value)}/>                   </div>
+                        <input id="email" className="text-muted bg-surface rounded border border-border p-2 font-body" type="email" placeholder="rayane.sirri@uit.ac.ma" onInput={(e) => setEmail(e.currentTarget.value)}/>                   </div>
                     <div className="flex flex-col gap-2">
                         <label htmlFor="password" className={"text-text font-body"}>Password</label>
-                        <input id="password" className="bg-surface rounded border border-border p-2 font-body" required={true} type="password" placeholder="••••••••••••" onInput={(e) => setPassword(e.currentTarget.value)}/>
+                        <input id="password" className="text-muted bg-surface rounded border border-border p-2 font-body" required={true} type="password" placeholder="••••••••••••" onInput={(e) => setPassword(e.currentTarget.value)}/>
                     </div>
                     <div className="flex flex-col pt-2">
                         <button disabled={isSubmitting} type="submit" className="text-on-primary bg-primary p-2 px-4.5 rounded border border-transparent font-body cursor-pointer enabled:hover:bg-muted transition duration-500">

@@ -25,20 +25,13 @@ export default function AuthProvider({ children }: { children : ReactNode }) {
     const fetchMe = useCallback(async () => {
         setStatus("loading");
         try {
-            const { data, status } = await api.post<UserAuth>("/auth/me")
-            setUser(data)
-            if (data) {
-                setUser(data);
-                setStatus("authenticated");
-            } else if (status === 401 || status === 403) {
-                setUser(null);
-                setStatus("anonymous");
-            } else {
-                setStatus("error");
-            }
-        } catch {
-            setStatus("error");
+            const { data } = await api.get<UserAuth>("/auth/me");
+            setUser(data);
+            setStatus("authenticated");
+        } catch (err) {
             setUser(null);
+            const code = axios.isAxiosError(err) ? err.response?.status : undefined;
+            setStatus(code === 401 || code === 403 ? "anonymous" : "error");
         }
     }, []);
 
@@ -93,12 +86,15 @@ export default function AuthProvider({ children }: { children : ReactNode }) {
 
     //Logout
     const logout = useCallback(async () => {
-        //API later
-        setUser(null)
-        setAccessKey(null)
-        accessToken = null
-        return
-    }, [])
+        try {
+            await api.post("/auth/logout");
+        } finally {
+            accessToken = null;
+            setAccessKey(null);
+            setUser(null);
+            setStatus("anonymous");
+        }
+    }, []);
 
     const value = useMemo(
         () => ({ status, user, accessKey, register, login, logout, fetchMe }),

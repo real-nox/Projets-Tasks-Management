@@ -43,11 +43,6 @@ export default function AuthLoader({ error = false, onRetry, stepMs = 2800, time
                     pathLength="1"
                     d="M10 40 C 25 8, 38 8, 32 36 S 48 52, 62 26 S 82 14, 87 38 S 107 46, 122 22 C 132 8, 142 30, 152 38 S 177 30, 190 26"
                 />
-                <path
-                    className={`auth-loader__line${failed ? " is-still" : ""}`}
-                    pathLength="1"
-                    d="M10 54 L190 54"
-                />
             </svg>
 
             <p className="auth-loader__msg">
