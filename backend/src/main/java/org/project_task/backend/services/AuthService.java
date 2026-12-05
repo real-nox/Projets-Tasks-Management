@@ -1,9 +1,15 @@
 package org.project_task.backend.services;
 
+import io.jsonwebtoken.Claims;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletResponse;
 import org.project_task.backend.dto.AuthResponseDTO;
+import org.project_task.backend.dto.UserResponse;
+import org.project_task.backend.entities.Organization;
+import org.project_task.backend.entities.OrganizationUser;
 import org.project_task.backend.entities.User;
+import org.project_task.backend.entities.enums.ROLES;
+import org.project_task.backend.repositories.OrganizationUserRepository;
 import org.project_task.backend.repositories.UserRepository;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -16,7 +22,10 @@ import org.springframework.stereotype.Service;
 
 import java.net.CookieManager;
 import java.time.Duration;
+import java.util.Comparator;
+import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 @Service
 public class AuthService {
@@ -24,26 +33,58 @@ public class AuthService {
     private final JwtService jwtService;
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+    private final OrganizationUserRepository organizationUserRepository;
 
-    public AuthService(UserDetailsService userDetailsService, JwtService jwtService, UserRepository userRepository, PasswordEncoder passwordEncoder) {
+    public AuthService(UserDetailsService userDetailsService, JwtService jwtService, UserRepository userRepository, PasswordEncoder passwordEncoder, OrganizationUserRepository organizationUserRepository) {
         this.userDetailsService = userDetailsService;
         this.jwtService = jwtService;
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
+        this.organizationUserRepository = organizationUserRepository;
+    }
+
+    public ResponseEntity<?> getUserService(String accessCookie) {
+        System.out.println(accessCookie);
+        Claims claims = jwtService.parse(accessCookie);
+        long idUser = jwtService.extractId(claims.getSubject());
+        System.out.println(idUser);
+        User u = userRepository.findUsersById(idUser).orElse(null);
+
+        if (u == null) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("success", false, "error", "Unfound User"));
+        }
+        // TODO: Order by visited_at
+        List<OrganizationUser> organizationUserList = organizationUserRepository.findByUser(u).stream()
+                .sorted(Comparator.comparing(OrganizationUser::getCreatedAt).reversed()).collect(Collectors.toList());
+
+        if (organizationUserList.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("success", false, "error", "No organization for this user!"));
+        }
+
+        OrganizationUser organizationUser = organizationUserList.getFirst();
+        Organization organization = organizationUser.getOrganization();
+
+        Long id_org = organization.getId();
+        ROLES roles = organizationUser.getRole();
+        System.out.println(id_org + " \n" + u);
+
+        UserResponse userResponse = new UserResponse(u.getId(),u.getUsername(),u.getEmail(), id_org, roles);
+        System.out.println(userResponse);
+        return ResponseEntity.ok().body(userResponse);
     }
 
     public ResponseEntity<?> loginUserService(HttpServletResponse response, String email, String password) {
         User user = userRepository.findUsersByEmail(email).orElseGet(() -> null);
 
         if (user == null) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", "Email/Password inccorrect"));
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("success", false, "error", "Email/Password inccorrect"));
         }
 
         String hashedPwd = user.getPassword();
         boolean isSamePwd = passwordEncoder.matches(password, hashedPwd);
 
         if (!isSamePwd) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", "Email/Password inccorrect"));
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("success", false,"error", "Email/Password inccorrect"));
         }
 
         return createCookies(response, user);
@@ -52,12 +93,12 @@ public class AuthService {
     public ResponseEntity<?> registerUserService(HttpServletResponse response, String email, String username, String password) {
         if (userRepository.existsByEmail(email)) {
             return ResponseEntity.status(HttpStatus.CONFLICT)
-                    .body(Map.of("error", "Email already taken!"));
+                    .body(Map.of("success", false, "error", "Email already taken!"));
         }
 
         if (userRepository.existsByUsername(username)) {
             return ResponseEntity.status(HttpStatus.CONFLICT)
-                    .body(Map.of("error", "Username already taken!"));
+                    .body(Map.of("success", false,"error", "Username already taken!"));
         }
 
         User user = new User();

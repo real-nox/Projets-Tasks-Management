@@ -37,31 +37,8 @@ public class AuthController {
     }
 
     @GetMapping("/me")
-    public ResponseEntity<UserResponse> getUser(@CookieValue("ssid") String accessCookie) {
-        System.out.println(accessCookie);
-        Claims claims = jwtService.parse(accessCookie);
-        long idUser = jwtService.extractId(claims.getSubject());
-        System.out.println(idUser);
-        User u = userRepository.findUsersById(idUser).orElseThrow();
-
-        // TODO: Order by visited_at
-        List<OrganizationUser> organizationUserList = organizationUserRepository.findByUser(u).stream()
-                .sorted(Comparator.comparing(OrganizationUser::getCreatedAt).reversed()).collect(Collectors.toList());
-
-        if (organizationUserList.isEmpty()) {
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-        }
-
-        OrganizationUser organizationUser = organizationUserList.getFirst();
-        Organization organization = organizationUser.getOrganization();
-
-        Long id_org = organization.getId();
-        ROLES roles = organizationUser.getRole();
-        System.out.println(id_org + " \n" + u);
-
-        UserResponse userResponse = new UserResponse(u.getId(),u.getUsername(),u.getEmail(), id_org, roles);
-        System.out.println(userResponse);
-        return ResponseEntity.ok().body(userResponse);
+    public ResponseEntity<?> getUser(@CookieValue("ssid") String accessCookie) {
+        return authService.getUserService(accessCookie);
     }
 
     @PostMapping("/login")
