@@ -1,4 +1,4 @@
-import type {listBarOptions} from "../../types/GlobalTypes.ts";
+import type {listBarOptions, Role} from "../../types/GlobalTypes.ts";
 import {useAuth} from "../../hooks/UseAuth.tsx";
 import {NavLink, useParams} from "react-router-dom";
 import {Bell, BriefcaseBusiness, Building, ClipboardCheck, HomeIcon, Settings, UserGroup} from "lucide-react";
@@ -8,7 +8,9 @@ export default function LeftBarComponent() {
     const {user} = useAuth()
     const {slang} = useParams<{ slang: string }>();
 
-    const RoleOption: listBarOptions[] = [
+    const role: Role = user?.role.toLowerCase() as "owner" | "admin" | "manager" | "employee" ?? "employee"
+
+        const RoleOption: listBarOptions[] = [
         {
             id: "overview",
             label: "Overview",
@@ -46,7 +48,7 @@ export default function LeftBarComponent() {
             className="group bg-surface w-18 hover:w-56 h-full border-r border-border p-3 flex flex-col gap-1.5 transition-[width] duration-200 overflow-hidden">
             {
                 RoleOption.filter((item) =>
-                    item.roles.includes(user?.role ? user.role.toLowerCase() : "employee")
+                    item.roles.includes(role)
                 ).map((item) => (
                     <NavLink
                         key={item.id}

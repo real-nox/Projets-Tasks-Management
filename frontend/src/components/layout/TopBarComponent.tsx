@@ -11,8 +11,7 @@ export default function TopBarComponent() {
     const [organizations, setOrganizations] = useState<Organizations[] | null>(null)
 
     const getOrgs = async () => {
-        const res: Organizations[] = await getOrg();
-        return res;
+        return await getOrg();
     }
 
     useEffect(() => {
