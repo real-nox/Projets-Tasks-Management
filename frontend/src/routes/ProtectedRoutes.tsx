@@ -4,7 +4,7 @@ import useGateTiming from "../utils/useGateTiming.ts";
 import AuthLoader from "../components/loading/AuthLoaderComponent.tsx";
 import {type Role} from "../types/GlobalTypes.ts";
 
-export function ProtectedRoute({ roles, allowNoOrg = false }: {roles?: Role, allowNoOrg?: boolean}) {
+export function ProtectedRoute({ roles, allowNoOrg = false, allowUnverified = false }: {roles?: Role, allowNoOrg?: boolean, allowUnverified? :boolean}) {
     const {user, status, fetchMe } = useAuth()
     const { showLoader, ready } = useGateTiming(status === "loading");
     const location = useLocation()
@@ -13,7 +13,11 @@ export function ProtectedRoute({ roles, allowNoOrg = false }: {roles?: Role, all
 
     if (status === "error") return <AuthLoader onRetry={fetchMe} />
 
-    if (status === "anonymous") return <Navigate to={"/login"} replace state={{from: location}} />
+    if (status === "anonymous" || !user) return <Navigate to={"/login"} replace state={{from: location}} />
+
+    if (!user.isActivated) {
+        return allowUnverified ? <Outlet/> : <Navigate to="/verify" replace/>;
+    }
 
     if (!allowNoOrg && !user?.id_org) return <Navigate to={"/new"} replace/>
 

@@ -1,4 +1,4 @@
-import {Routes, Route} from 'react-router'
+import {Routes, Route} from 'react-router-dom';
 import LoginPage from "./pages/Login.tsx";
 import Register from "./pages/Register.tsx";
 import {ProtectedRoute} from "./routes/ProtectedRoutes.tsx";
@@ -7,6 +7,7 @@ import Dashboard from "./pages/Dashboard.tsx";
 import AppLayout from "./components/layout/AppLayout.tsx";
 import {ThemeProvider} from "./context/ThemeContext.tsx";
 import RedirectRoute from "./routes/RedirectRoute.tsx";
+import VerifyEmail from "./pages/VerifyEmail.tsx";
 
 function App() {
     return (
@@ -15,6 +16,10 @@ function App() {
                 <Route path='/login' element={<LoginPage/>}/>
                 <Route path='/register' element={<Register/>}/>
 
+                <Route element={<ProtectedRoute allowNoOrg allowUnverified/>}>
+                    <Route path='/verify' element={<VerifyEmail/>}/>
+                </Route>
+
                 <Route element={<ProtectedRoute allowNoOrg/>}>
                     <Route path='/new' element={<SetupOrganization/>}/>
                 </Route>
@@ -22,8 +27,8 @@ function App() {
                 <Route element={<ProtectedRoute/>}>
                     <Route path='/' element={<RedirectRoute/>}/>
 
-                    <Route path={"/:slang"} element={<AppLayout/>}>
-                        <Route index path="dashboard" element={<Dashboard />} />
+                    <Route path='/:slang' element={<AppLayout/>}>
+                        <Route index path="dashboard" element={<Dashboard/>}/>
                         <Route path='projects' element={<Dashboard/>}/>
                         <Route path='tasks' element={<Dashboard/>}/>
                         <Route path='notifications' element={<Dashboard/>}/>
@@ -34,10 +39,10 @@ function App() {
                     </Route>
                 </Route>
 
-                <Route path='*' element={<div>ERROR 404</div>}/>
+                <Route path='*' element={<div><p>ERROR 404</p></div>}/>
             </Routes>
         </ThemeProvider>
     )
 }
 
-export default App
+export default App;
