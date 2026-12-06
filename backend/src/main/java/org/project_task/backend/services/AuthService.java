@@ -1,7 +1,6 @@
 package org.project_task.backend.services;
 
 import io.jsonwebtoken.Claims;
-import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletResponse;
 import org.project_task.backend.dto.AuthResponseDTO;
 import org.project_task.backend.dto.UserResponse;
@@ -15,7 +14,6 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -25,7 +23,6 @@ import java.time.Duration;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 
 @Service
 public class AuthService {
@@ -55,7 +52,7 @@ public class AuthService {
         }
         // TODO: Order by visited_at
         List<OrganizationUser> organizationUserList = organizationUserRepository.findByUser(u).stream()
-                .sorted(Comparator.comparing(OrganizationUser::getCreatedAt).reversed()).collect(Collectors.toList());
+                .sorted(Comparator.comparing(OrganizationUser::getCreatedAt).reversed()).toList();
 
         if (organizationUserList.isEmpty()) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("success", false, "error", "No organization for this user!"));
@@ -68,13 +65,13 @@ public class AuthService {
         ROLES roles = organizationUser.getRole();
         System.out.println(id_org + " \n" + u);
 
-        UserResponse userResponse = new UserResponse(u.getId(),u.getUsername(),u.getEmail(), id_org, roles);
+        UserResponse userResponse = new UserResponse(u.getId(),u.getUsername(),u.getEmail(), id_org, roles, u.getIsActivated());
         System.out.println(userResponse);
         return ResponseEntity.ok().body(userResponse);
     }
 
     public ResponseEntity<?> loginUserService(HttpServletResponse response, String email, String password) {
-        User user = userRepository.findUsersByEmail(email).orElseGet(() -> null);
+        User user = userRepository.findUsersByEmail(email).orElse(null);
 
         if (user == null) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("success", false, "error", "Email/Password inccorrect"));

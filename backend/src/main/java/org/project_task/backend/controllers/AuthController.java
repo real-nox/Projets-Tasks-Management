@@ -1,39 +1,22 @@
 package org.project_task.backend.controllers;
 
-import io.jsonwebtoken.Claims;
 import jakarta.servlet.http.HttpServletResponse;
 import org.project_task.backend.dto.LoginDTO;
 import org.project_task.backend.dto.RegisterDTO;
-import org.project_task.backend.dto.UserResponse;
-import org.project_task.backend.entities.Organization;
-import org.project_task.backend.entities.OrganizationUser;
-import org.project_task.backend.entities.User;
-import org.project_task.backend.entities.enums.ROLES;
-import org.project_task.backend.repositories.OrganizationUserRepository;
-import org.project_task.backend.repositories.UserRepository;
 import org.project_task.backend.services.AuthService;
-import org.project_task.backend.services.JwtService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.time.Instant;
 import java.util.*;
-import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
     private final AuthService authService;
-    private final JwtService jwtService;
-    private final UserRepository userRepository;
-    private final OrganizationUserRepository organizationUserRepository;
 
-    public AuthController(AuthService authService, JwtService jwtService, UserRepository userRepository, OrganizationUserRepository organizationUserRepository) {
+    public AuthController(AuthService authService) {
         this.authService = authService;
-        this.jwtService = jwtService;
-        this.userRepository = userRepository;
-        this.organizationUserRepository = organizationUserRepository;
     }
 
     @GetMapping("/me")
