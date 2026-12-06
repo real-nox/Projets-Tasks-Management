@@ -10,4 +10,5 @@ import java.util.List;
 @Repository
 public interface VerifyTokenRepository extends JpaRepository<VerifyToken, String> {
     List<VerifyToken> getVerifyTokensByUser(User user);
+    VerifyToken getVerifyTokensByCode(Integer code);
 }
