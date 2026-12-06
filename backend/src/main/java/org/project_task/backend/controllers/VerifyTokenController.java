@@ -1,7 +1,6 @@
 package org.project_task.backend.controllers;
 
 import org.project_task.backend.dto.CodeDTO;
-import org.project_task.backend.entities.VerifyToken;
 import org.project_task.backend.services.VerifyTokenService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -21,9 +20,14 @@ public class VerifyTokenController {
         this.verifyTokenService = verifyTokenService;
     }
 
-    @PostMapping("/")
+    @PostMapping
     public ResponseEntity<?> verifyToken(@AuthenticationPrincipal UserDetails details, @RequestBody CodeDTO code) {
         System.out.println(code.code());
         return verifyTokenService.verifyUser(details, Integer.valueOf(code.code()));
+    }
+
+    @PostMapping("/resend")
+    public ResponseEntity<?> resendCode(@AuthenticationPrincipal UserDetails details) {
+        return verifyTokenService.resendCodeService(details);
     }
 }

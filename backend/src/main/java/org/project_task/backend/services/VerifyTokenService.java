@@ -73,6 +73,18 @@ public class VerifyTokenService {
         return ResponseEntity.ok().body(Map.of("success", true, "error", ""));
     }
 
+    public ResponseEntity<?> resendCodeService(@AuthenticationPrincipal UserDetails details) {
+        User u = userRepository.findUsersById(Long.valueOf(details.getUsername())).orElse(null);
+
+        if (u == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        createToken(u);
+
+        return ResponseEntity.ok().body(Map.of("success", true, "error", ""));
+    }
+
     public boolean isCodeExpired(VerifyToken verifyToken) {
         return verifyToken.getExpiresAt().isBefore(Instant.now().truncatedTo(ChronoUnit.SECONDS));
     }
