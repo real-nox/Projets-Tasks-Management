@@ -8,6 +8,7 @@ export interface UserAuth {
     email: string
     id_org: number,
     role: Role,
+    isActivated: boolean
 }
 
 export interface Organizations {
