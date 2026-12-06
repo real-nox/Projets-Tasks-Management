@@ -2,20 +2,28 @@ package org.project_task.backend.services;
 
 import org.project_task.backend.entities.User;
 import org.project_task.backend.entities.VerifyToken;
+import org.project_task.backend.repositories.UserRepository;
 import org.project_task.backend.repositories.VerifyTokenRepository;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
 import java.security.SecureRandom;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
+import java.util.Map;
 
 @Service
 public class VerifyTokenService {
     private final VerifyTokenRepository verifyTokenRepository;
+    private final UserRepository userRepository;
 
-    public VerifyTokenService(VerifyTokenRepository verifyTokenRepository) {
+    public VerifyTokenService(VerifyTokenRepository verifyTokenRepository, UserRepository userRepository) {
         this.verifyTokenRepository = verifyTokenRepository;
+        this.userRepository = userRepository;
     }
 
     public void createToken(User u) {
@@ -38,5 +46,34 @@ public class VerifyTokenService {
         token.setCode(secure6Digits);
         verifyTokenRepository.save(token);
 
+    }
+
+    public ResponseEntity<?> verifyUser(@AuthenticationPrincipal UserDetails details, Integer code) {
+        User u = userRepository.findUsersById(Long.valueOf(details.getUsername())).orElse(null);
+
+        if (u == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        VerifyToken verifyToken = verifyTokenRepository.getVerifyTokensByCode(code);
+
+        if (!verifyToken.getUser().getId().equals(u.getId())) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
+        }
+        
+        if (isCodeExpired(verifyToken)) {
+            return ResponseEntity.badRequest().build();
+        }
+
+        u.setIsActivated(true);
+        verifyToken.setExpiresAt(Instant.now().truncatedTo(ChronoUnit.SECONDS));
+        userRepository.save(u);
+        verifyTokenRepository.save(verifyToken);
+
+        return ResponseEntity.ok().body(Map.of("success", true, "error", ""));
+    }
+
+    public boolean isCodeExpired(VerifyToken verifyToken) {
+        return verifyToken.getExpiresAt().isBefore(Instant.now().truncatedTo(ChronoUnit.SECONDS));
     }
 }
