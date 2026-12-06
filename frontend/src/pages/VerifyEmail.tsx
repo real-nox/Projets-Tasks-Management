@@ -17,7 +17,7 @@ export default function VerifyEmail() {
     const verify = async (code: string) => {
         setMessage("");
         try {
-            await axios.post("http://localhost:5000/api/verify/", { code }, { withCredentials: true});
+            await axios.post("http://localhost:5000/api/verify", { code }, { withCredentials: true});
             await fetchMe();
         } catch {
             setMessage("Wrong or expired code.");
@@ -50,7 +50,12 @@ export default function VerifyEmail() {
     };
 
     const resend = async () => {
-
+        try {
+            await axios.post("http://localhost:5000/api/verify/resend", {}, {withCredentials: true});
+            setMessage("A new code was sent.");
+        } catch {
+            setMessage("Could not send the code. Try again later.");
+        }
     };
 
     return (
