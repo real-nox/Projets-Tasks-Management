@@ -31,13 +31,15 @@ public class AuthService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final OrganizationUserRepository organizationUserRepository;
+    private final VerifyTokenService verifyTokenService;
 
-    public AuthService(UserDetailsService userDetailsService, JwtService jwtService, UserRepository userRepository, PasswordEncoder passwordEncoder, OrganizationUserRepository organizationUserRepository) {
+    public AuthService(UserDetailsService userDetailsService, JwtService jwtService, UserRepository userRepository, PasswordEncoder passwordEncoder, OrganizationUserRepository organizationUserRepository, VerifyTokenService verifyTokenService) {
         this.userDetailsService = userDetailsService;
         this.jwtService = jwtService;
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
         this.organizationUserRepository = organizationUserRepository;
+        this.verifyTokenService = verifyTokenService;
     }
 
     public ResponseEntity<?> getUserService(String accessCookie) {
@@ -47,6 +49,7 @@ public class AuthService {
         System.out.println(idUser);
         User u = userRepository.findUsersById(idUser).orElse(null);
 
+        System.out.println(u);
         if (u == null) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("success", false, "error", "Unfound User"));
         }
@@ -54,18 +57,19 @@ public class AuthService {
         List<OrganizationUser> organizationUserList = organizationUserRepository.findByUser(u).stream()
                 .sorted(Comparator.comparing(OrganizationUser::getCreatedAt).reversed()).toList();
 
-        if (organizationUserList.isEmpty()) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("success", false, "error", "No organization for this user!"));
+        ROLES roles = ROLES.EMPLOYEE;
+        Long id_org = null;
+        if (!organizationUserList.isEmpty()) {
+
+            OrganizationUser organizationUser = organizationUserList.getFirst();
+            Organization organization = organizationUser.getOrganization();
+
+            id_org = organization.getId();
+            roles = organizationUser.getRole();
+            System.out.println(id_org + " \n" + u);
         }
 
-        OrganizationUser organizationUser = organizationUserList.getFirst();
-        Organization organization = organizationUser.getOrganization();
-
-        Long id_org = organization.getId();
-        ROLES roles = organizationUser.getRole();
-        System.out.println(id_org + " \n" + u);
-
-        UserResponse userResponse = new UserResponse(u.getId(),u.getUsername(),u.getEmail(), id_org, roles, u.getIsActivated());
+        UserResponse userResponse = new UserResponse(u.getId(), u.getUsername(), u.getEmail(), id_org, roles, u.getIsActivated());
         System.out.println(userResponse);
         return ResponseEntity.ok().body(userResponse);
     }
@@ -81,7 +85,7 @@ public class AuthService {
         boolean isSamePwd = passwordEncoder.matches(password, hashedPwd);
 
         if (!isSamePwd) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("success", false,"error", "Email/Password inccorrect"));
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("success", false, "error", "Email/Password inccorrect"));
         }
 
         return createCookies(response, user);
@@ -95,7 +99,7 @@ public class AuthService {
 
         if (userRepository.existsByUsername(username)) {
             return ResponseEntity.status(HttpStatus.CONFLICT)
-                    .body(Map.of("success", false,"error", "Username already taken!"));
+                    .body(Map.of("success", false, "error", "Username already taken!"));
         }
 
         User user = new User();
@@ -103,6 +107,8 @@ public class AuthService {
         user.setUsername(username);
         user.setPassword(passwordEncoder.encode(password));
         userRepository.save(user);
+
+        verifyTokenService.createToken(user);
 
         return createCookies(response, user);
     }
