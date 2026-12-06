@@ -74,22 +74,69 @@
     outline-offset: 2px;
 }
 
+.codes {
+    display: flex;
+    gap: 8px;
+}
+
+.otp {
+    width: 48px;
+    height: 56px;
+    text-align: center;
+    font: 500 22px var(--font-mono);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--surface);
+    color: var(--text);
+}
+
+.otp:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+
 @keyframes auth-draw {
-    0%   { stroke-dashoffset: 1; opacity: 1; }
-    58%  { stroke-dashoffset: 0; opacity: 1; }
-    86%  { stroke-dashoffset: 0; opacity: 1; }
-    100% { stroke-dashoffset: 0; opacity: 0; }
+    0% {
+        stroke-dashoffset: 1;
+        opacity: 1;
+    }
+    58% {
+        stroke-dashoffset: 0;
+        opacity: 1;
+    }
+    86% {
+        stroke-dashoffset: 0;
+        opacity: 1;
+    }
+    100% {
+        stroke-dashoffset: 0;
+        opacity: 0;
+    }
 }
 
 @keyframes auth-under {
-    0%, 40% { stroke-dashoffset: 1; opacity: 1; }
-    68%     { stroke-dashoffset: 0; opacity: 1; }
-    86%     { stroke-dashoffset: 0; opacity: 1; }
-    100%    { stroke-dashoffset: 0; opacity: 0; }
+    0%, 40% {
+        stroke-dashoffset: 1;
+        opacity: 1;
+    }
+    68% {
+        stroke-dashoffset: 0;
+        opacity: 1;
+    }
+    86% {
+        stroke-dashoffset: 0;
+        opacity: 1;
+    }
+    100% {
+        stroke-dashoffset: 0;
+        opacity: 0;
+    }
 }
 
 @keyframes auth-blink {
-    50% { opacity: 0; }
+    50% {
+        opacity: 0;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -98,6 +145,7 @@
         animation: none;
         stroke-dashoffset: 0;
     }
+
     .auth-loader__cursor {
         animation: none;
     }
