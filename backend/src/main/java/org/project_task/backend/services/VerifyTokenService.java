@@ -20,10 +20,12 @@ import java.util.Map;
 public class VerifyTokenService {
     private final VerifyTokenRepository verifyTokenRepository;
     private final UserRepository userRepository;
+    private final EmailSenderService emailSenderService;
 
-    public VerifyTokenService(VerifyTokenRepository verifyTokenRepository, UserRepository userRepository) {
+    public VerifyTokenService(VerifyTokenRepository verifyTokenRepository, UserRepository userRepository, EmailSenderService emailSenderService) {
         this.verifyTokenRepository = verifyTokenRepository;
         this.userRepository = userRepository;
+        this.emailSenderService = emailSenderService;
     }
 
     public void createToken(User u) {
@@ -45,6 +47,8 @@ public class VerifyTokenService {
         token.setExpiresAt(now.plus(15, ChronoUnit.MINUTES));
         token.setCode(secure6Digits);
         verifyTokenRepository.save(token);
+
+        emailSenderService.setSenderEmail(u.getEmail(), "Le code est :\n" + token.getCode());
 
     }
 
