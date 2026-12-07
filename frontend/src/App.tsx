@@ -1,4 +1,4 @@
-import {Routes, Route} from 'react-router-dom';
+import {Routes, Route, Navigate} from 'react-router-dom';
 import LoginPage from "./pages/Login.tsx";
 import Register from "./pages/Register.tsx";
 import {ProtectedRoute} from "./routes/ProtectedRoutes.tsx";
@@ -9,6 +9,7 @@ import {ThemeProvider} from "./context/ThemeContext.tsx";
 import RedirectRoute from "./routes/RedirectRoute.tsx";
 import VerifyEmail from "./pages/VerifyEmail.tsx";
 import OrganizationCreated from "./components/organization/OrganizationCreated.tsx";
+import Projects from "./pages/Projects.tsx";
 
 function App() {
     return (
@@ -31,7 +32,7 @@ function App() {
 
                     <Route path='/:slang' element={<AppLayout/>}>
                         <Route index path="dashboard" element={<Dashboard/>}/>
-                        <Route path='projects' element={<Dashboard/>}/>
+                        <Route path='projects' element={<Projects/>}/>
                         <Route path='tasks' element={<Dashboard/>}/>
                         <Route path='notifications' element={<Dashboard/>}/>
                         <Route path='team' element={<Dashboard/>}/>
@@ -41,7 +42,8 @@ function App() {
                     </Route>
                 </Route>
 
-                <Route path='*' element={<div><p>ERROR 404</p></div>}/>
+                <Route path='*' element={<Navigate to="/404" replace />} />
+                <Route path="/404" element={<div><p>ERROR 404</p></div>}/>
             </Routes>
         </ThemeProvider>
     )
