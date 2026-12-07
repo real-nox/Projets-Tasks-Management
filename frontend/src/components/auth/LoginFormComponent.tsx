@@ -1,6 +1,5 @@
 import {type SubmitEvent, useState} from "react"
 import {useAuth} from "../../hooks/UseAuth.tsx";
-import {Navigate} from "react-router-dom";
 
 export default function LoginFormComponent({setEmail, setPassword, email, password}: {
     setEmail: (text: string) => void,
@@ -8,7 +7,7 @@ export default function LoginFormComponent({setEmail, setPassword, email, passwo
     email: string,
     password: string
 }) {
-    const { login, user } = useAuth()
+    const { login } = useAuth()
 
     const [error, setError] = useState<string>()
     const [isSubmitting, setIsSubmitting] = useState(false)
@@ -29,8 +28,6 @@ export default function LoginFormComponent({setEmail, setPassword, email, passwo
             setIsSubmitting(false)
         }
     }
-
-    if (user) return <Navigate to={user.id_org ? "/" : "/new"} replace />
 
     return (
         <div className="h-screen flex justify-center items-center w-1/2">

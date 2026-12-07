@@ -2,7 +2,6 @@ import {type SubmitEvent, useState} from "react"
 import { Circle, CircleCheck } from "lucide-react";
 import type {PasswordRestrictions, PasswordRules} from "../../types/PasswordInterfaces.ts";
 import {useAuth} from "../../hooks/UseAuth.tsx";
-import {Navigate} from "react-router-dom";
 
 const passwordRules : PasswordRules[] = [
     {
@@ -40,7 +39,7 @@ export default function RegisterFormComponent({setUsername, username, setEmail, 
     password: string,
     username: string
 }) {
-    const { register, user } = useAuth()
+    const { register } = useAuth()
     const [showPwdOptions, setShowPwdOptions] = useState<boolean>(false)
     const [pwdRestrictions, setPwdRestrictions] = useState<PasswordRestrictions>({
         hasUpperCase: false,
@@ -99,8 +98,6 @@ export default function RegisterFormComponent({setUsername, username, setEmail, 
                 }));
         }
     }
-
-    if (user) return <Navigate to={user.id_org ? "/" : "/new"} replace />
 
     return (
         <div className="h-screen flex justify-center items-center w-1/2">
