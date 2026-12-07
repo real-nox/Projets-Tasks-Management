@@ -19,6 +19,15 @@ export interface Organizations {
     created_at: Date
 }
 
+export interface UserOrganizations {
+    id: number
+    name: string
+    slang: string
+    role: Role
+    active_at: Date
+    created_at: Date
+}
+
 export type status = "loading" | "error" | "anonymous" | "authenticated"
 
 export interface listBarOptions {
