@@ -1,4 +1,4 @@
-import {Outlet, useLocation, useNavigate, useParams} from "react-router-dom";
+import {Navigate, Outlet, useLocation, useNavigate, useParams} from "react-router-dom";
 import LeftBarComponent from "./LeftBarComponent.tsx";
 import TopBarComponent from "./TopBarComponent.tsx";
 import {getOrg} from "../../api/organizationApi.ts";
@@ -41,21 +41,22 @@ export default function AppLayout() {
         navigate(`/${org.slang}/${section}`)
     }, [pathname, navigate])
 
-    if (loadingInfo) return <AuthLoader />
+    if (loadingInfo) return <AuthLoader/>
 
-    //Retrieve current Organization informations
-
+    if (!currentOrganization) return <Navigate to={"/404"} replace/>
     //todo : check if org exists, if true then continue else return 404 page
 
     return (
         <div className={"bg-bg h-screen w-screen"}>
             <TopBarComponent
                 organizations={organizations}
-                currentOrganization={currentOrganization!}
-                setCurrentOrganization={selectOrganization} />
+                currentOrganization={currentOrganization}
+                setCurrentOrganization={selectOrganization}/>
             <div className={"h-[92vh] w-screen flex"}>
-                <LeftBarComponent currentOrganization={currentOrganization!} />
-                <Outlet />
+                <LeftBarComponent currentOrganization={currentOrganization}/>
+                <div className={"w-full p-10 px-12"}>
+                    <Outlet context={{currentOrganization}}/>
+                </div>
             </div>
         </div>
     )
