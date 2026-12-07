@@ -1,15 +1,14 @@
-import type {listBarOptions, Role} from "../../types/GlobalTypes.ts";
-import {useAuth} from "../../hooks/UseAuth.tsx";
+import type {listBarOptions, Role, UserOrganizations} from "../../types/GlobalTypes.ts";
 import {NavLink, useParams} from "react-router-dom";
 import {Bell, BriefcaseBusiness, Building, ClipboardCheck, HomeIcon, Settings, UserGroup} from "lucide-react";
 import LineComponent from "./LineComponent.tsx";
 
-export default function LeftBarComponent() {
-    const {user} = useAuth()
+export default function LeftBarComponent({ currentOrganization }: {currentOrganization: UserOrganizations}) {
     const {slang} = useParams<{ slang: string }>();
 
-    const role: Role = user?.role.toLowerCase() as "owner" | "admin" | "manager" | "employee" ?? "employee"
+    const role: Role = currentOrganization?.role.toLowerCase() as "owner" | "admin" | "manager" | "employee" ?? "employee"
 
+    console.log(role)
         const RoleOption: listBarOptions[] = [
         {
             id: "overview",
