@@ -14,6 +14,8 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -164,5 +166,10 @@ public class AuthService {
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(new AuthResponseDTO(true, accessToken, refreshToken));
+    }
+
+    public User getUser(@AuthenticationPrincipal UserDetails details) {
+        long user_id = Long.parseLong(details.getUsername());
+        return userRepository.findUsersById(user_id).orElse(null);
     }
 }

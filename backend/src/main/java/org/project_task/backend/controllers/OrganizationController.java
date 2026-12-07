@@ -1,9 +1,11 @@
 package org.project_task.backend.controllers;
 
 import org.project_task.backend.dto.CreateOrganizationDTO;
+import org.project_task.backend.dto.CurrentOrganizationDTO;
 import org.project_task.backend.dto.OrgDashboardDTO;
 import org.project_task.backend.dto.OrganizationResponseDTO;
 import org.project_task.backend.entities.Organization;
+import org.project_task.backend.entities.Project;
 import org.project_task.backend.entities.User;
 import org.project_task.backend.entities.OrganizationUser;
 import org.project_task.backend.entities.enums.ROLES;
@@ -36,5 +38,11 @@ public class OrganizationController {
     @PostMapping("/create")
     public ResponseEntity<OrganizationResponseDTO> createOrganization(@RequestBody CreateOrganizationDTO requestBody, @AuthenticationPrincipal UserDetails details) {
         return organizationService.createOrganizationService(requestBody.name(), requestBody.slang(), details);
+    }
+
+    //PROJECTS
+    @PostMapping("/projects")
+    public ResponseEntity<?> getProjects(@RequestBody CurrentOrganizationDTO requestBody, @AuthenticationPrincipal UserDetails details) {
+        return organizationService.getProjectsService(requestBody, details);
     }
 }
