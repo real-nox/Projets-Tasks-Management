@@ -1,5 +1,5 @@
 import axios from "axios";
-import type {Organizations} from "../types/GlobalTypes.ts";
+import type {UserOrganizations} from "../types/GlobalTypes.ts";
 
 const orgAPI = axios.create({baseURL: "http://localhost:5000/api/organization", withCredentials: true})
 
@@ -12,7 +12,7 @@ export const createOrg = async (name: string, slang: string) => {
     }
 };
 
-export const getOrg: () => Promise<Organizations[] | null> = async () => {
+export const getOrg: () => Promise<UserOrganizations[] | null> = async () => {
     const result = await orgAPI.get("/");
     return result.data;
 };
