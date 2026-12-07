@@ -23,7 +23,8 @@ export default function TopBarComponent({organizations, currentOrganization, set
                     value={currentOrganization?.id}
                     onChange={(e) => {
                         const org: UserOrganizations | undefined = organizations?.find(o => o.id === Number(e.target.value))
-                        if (org) setCurrentOrganization(org)
+                        console.log(org)
+                        if (org) return setCurrentOrganization(org)
                     }}
                     name="" id="" className={"text-text"}>
                     {
