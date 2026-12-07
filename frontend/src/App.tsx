@@ -8,6 +8,7 @@ import AppLayout from "./components/layout/AppLayout.tsx";
 import {ThemeProvider} from "./context/ThemeContext.tsx";
 import RedirectRoute from "./routes/RedirectRoute.tsx";
 import VerifyEmail from "./pages/VerifyEmail.tsx";
+import OrganizationCreated from "./components/organization/OrganizationCreated.tsx";
 
 function App() {
     return (
@@ -25,6 +26,7 @@ function App() {
                 </Route>
 
                 <Route element={<ProtectedRoute/>}>
+                    <Route path='/created' element={<OrganizationCreated />} />
                     <Route path='/' element={<RedirectRoute/>}/>
 
                     <Route path='/:slang' element={<AppLayout/>}>

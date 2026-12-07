@@ -17,7 +17,7 @@ export default function CreateOrganizationComponent() {
         try {
             await createOrg(name, slang);
             await fetchMe()
-            navigate('/', { replace: true });
+            navigate('/created', { replace: true, state: {orgName: name, slug: slang} });
         } catch (err) {
             console.error("Error:", err);
         }
