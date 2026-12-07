@@ -69,7 +69,8 @@ public class OrganizationService {
                         r.getOrganization().getName(),
                         r.getOrganization().getSlang(),
                         r.getRole().name(),
-                        r.getCreatedAt()
+                        r.getCreatedAt(),
+                        r.getVisitedAt()
                 ))
                 .toList();
 
