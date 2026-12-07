@@ -28,6 +28,16 @@ export interface UserOrganizations {
     created_at: Date
 }
 
+export interface Project {
+    id: number
+    label: string
+    description: string | null
+    organization: Organizations[]
+    createdAt: string
+    dueTo: string | null
+    updatedAt: string | null
+}
+
 export type status = "loading" | "error" | "anonymous" | "authenticated"
 
 export interface listBarOptions {
