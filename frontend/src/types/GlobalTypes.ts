@@ -20,7 +20,8 @@ export interface Organizations {
 }
 
 export interface UserOrganizations {
-    id: number
+    id_user: number
+    id_org: number
     name: string
     slang: string
     role: Role
