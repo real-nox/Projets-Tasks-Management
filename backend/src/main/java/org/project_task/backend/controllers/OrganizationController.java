@@ -39,10 +39,4 @@ public class OrganizationController {
     public ResponseEntity<OrganizationResponseDTO> createOrganization(@RequestBody CreateOrganizationDTO requestBody, @AuthenticationPrincipal UserDetails details) {
         return organizationService.createOrganizationService(requestBody.name(), requestBody.slang(), details);
     }
-
-    //PROJECTS
-    @PostMapping("/projects")
-    public ResponseEntity<?> getProjects(@RequestBody CurrentOrganizationDTO requestBody, @AuthenticationPrincipal UserDetails details) {
-        return organizationService.getProjectsService(requestBody, details);
-    }
 }
