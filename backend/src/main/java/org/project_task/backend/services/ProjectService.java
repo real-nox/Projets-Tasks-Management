@@ -28,15 +28,15 @@ public class ProjectService {
 
         //Existence in organization
         OrganizationUser orgMember = organizationUserRepository
-                .findByUserIdAndOrganizationId(organizationDTO.user_id(), organizationDTO.org_id())
+                .findByUserIdAndOrganizationId(organizationDTO.id_user(), organizationDTO.id_org())
                 .orElse(null);
 
         if (orgMember == null) return ResponseEntity.notFound().build();
 
         //Projects
         List<Project> projects = orgMember.getRole().highAuthority()
-                ? projectRepository.findAllByOrganizationId(organizationDTO.org_id())
-                : projectRepository.findVisibleToMember(user.getId(), organizationDTO.org_id());
+                ? projectRepository.findAllByOrganizationId(organizationDTO.id_org())
+                : projectRepository.findVisibleToMember(user.getId(), organizationDTO.id_org());
 
         System.out.println(projects);
         return ResponseEntity.ok(projects);

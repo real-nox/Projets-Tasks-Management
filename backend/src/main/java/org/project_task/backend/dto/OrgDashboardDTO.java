@@ -3,8 +3,8 @@ package org.project_task.backend.dto;
 import java.time.Instant;
 
 public record OrgDashboardDTO(
-        Long user_id,
-        Long org_id,
+        Long id_user,
+        Long id_org,
         String name,
         String slang,
         String role,

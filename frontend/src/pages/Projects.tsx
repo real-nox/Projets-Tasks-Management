@@ -52,7 +52,7 @@ export default function Projects() {
                     {
                         loading ?
                             <PageLoader/> :
-                            projects?.map((project) => <ProjectCardComponent p={project}/>)
+                            projects?.map((project) => <ProjectCardComponent key={project.id} p={project}/>)
                     }
                 </div>
 

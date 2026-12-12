@@ -3,10 +3,10 @@ import type {UserOrganizations} from "../../types/GlobalTypes.ts";
 import {useTheme} from "../../hooks/UseTheme.tsx";
 import {Moon, Sun} from "lucide-react";
 
-export default function TopBarComponent({organizations, currentOrganization, setCurrentOrganization}:
+export default function TopBarComponent({organizations, currentOrganizationUser, setCurrentOrganization}:
                                         {
                                             organizations: UserOrganizations[] | null,
-                                            currentOrganization: UserOrganizations | null,
+                                            currentOrganizationUser: UserOrganizations | null,
                                             setCurrentOrganization: (org: UserOrganizations) => void
                                         }
 ) {
@@ -20,16 +20,17 @@ export default function TopBarComponent({organizations, currentOrganization, set
             </div>
             <div>
                 <select
-                    value={currentOrganization?.id}
+                    value={currentOrganizationUser?.id_org}
                     onChange={(e) => {
-                        const org: UserOrganizations | undefined = organizations?.find(o => o.id === Number(e.target.value))
+                        console.log(currentOrganizationUser)
+                        const org: UserOrganizations | undefined = organizations?.find(o => o.id_org === Number(e.target.value))
                         console.log(org)
                         if (org) return setCurrentOrganization(org)
                     }}
                     name="" id="" className={"text-text"}>
                     {
                         organizations?.map((org: UserOrganizations) => (
-                            <option key={org.id} value={org.id}>{org.name}</option>
+                            <option key={org.id_org} value={org.id_org}>{org.name}</option>
                         ))
                     }
                 </select>

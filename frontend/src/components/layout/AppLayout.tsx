@@ -13,17 +13,18 @@ export default function AppLayout() {
 
     const [organizations, setOrganizations] = useState<UserOrganizations[] | null>(null)
     const [loadingInfo, setLoadingInfo] = useState<boolean>(true)
+    const [error, setError] = useState<boolean>(false);
+    const [attempt, setAttempt] = useState(0)
 
     //Load List of organizations
     useEffect(() => {
         let active = false
-        setLoadingInfo(true)
 
         getOrg()
             .then((r) => {
                 if (!active) setOrganizations(r ?? [])
             })
-            .catch(e => console.error(e))
+            .catch(() => setError(true))
             .finally(() => {
                 if (!active) setLoadingInfo(false)
             })
@@ -31,7 +32,13 @@ export default function AppLayout() {
         return () => {
             active = true
         }
-    }, [])
+    }, [attempt])
+
+    const retry = async () => {
+        setError(false)
+        setLoadingInfo(true)
+        setAttempt((old) => old + 1)
+    }
 
     //Current org
     const currentOrganization = organizations?.find((org) => org.slang === slang)
@@ -43,14 +50,15 @@ export default function AppLayout() {
 
     if (loadingInfo) return <AuthLoader/>
 
+    if (error) return <AuthLoader onRetry={retry} />
+
     if (!currentOrganization) return <Navigate to={"/404"} replace/>
-    //todo : check if org exists, if true then continue else return 404 page
 
     return (
         <div className={"bg-bg h-screen w-screen"}>
             <TopBarComponent
                 organizations={organizations}
-                currentOrganization={currentOrganization}
+                currentOrganizationUser={currentOrganization}
                 setCurrentOrganization={selectOrganization}/>
             <div className={"h-[92vh] w-screen flex"}>
                 <LeftBarComponent currentOrganization={currentOrganization}/>
