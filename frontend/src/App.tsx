@@ -39,6 +39,9 @@ function App() {
                         <Route path='organization' element={<Dashboard/>}/>
                         <Route path='organization/settings' element={<Dashboard/>}/>
                         <Route path='me/settings' element={<Dashboard/>}/>
+
+                        { /* Projects */}
+                        <Route path='projects/:id' element={<div>wow projects</div>} />
                     </Route>
                 </Route>
 
