@@ -4,5 +4,9 @@ public enum ROLES {
     OWNER,
     ADMIN,
     MANAGER,
-    EMPLOYEE,
+    EMPLOYEE;
+
+    public boolean highAuthority() {
+        return this == OWNER || this == ADMIN;
+    }
 }
