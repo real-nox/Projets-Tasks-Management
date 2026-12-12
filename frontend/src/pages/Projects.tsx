@@ -2,26 +2,24 @@ import {useOutletContext} from "react-router-dom";
 import type {Project, UserOrganizations} from "../types/GlobalTypes.ts";
 import {useEffect, useState} from "react";
 import axios from "axios";
-import AuthLoader from "../components/loading/AuthLoaderComponent.tsx";
 import LineComponent from "../components/layout/LineComponent.tsx";
+import ProjectCardComponent from "../components/cards/ProjectCardComponent.tsx";
+import {PageLoader} from "../components/loading/ContentLoadersComponents.tsx";
 
 export default function Projects() {
     const {currentOrganization} = useOutletContext<{ currentOrganization: UserOrganizations }>()
     const [projects, setProjects] = useState<Project[] | null>(null)
-    const [loading, setLoading] = useState<boolean>(false)
+    const [loading, setLoading] = useState<boolean>(true)
 
     //fetch Projects
 
     useEffect(() => {
-        setLoading(true)
         axios.post("http://localhost:5000/api/organization/projects",
             currentOrganization
             , {withCredentials: true}).then((r) => {
             setProjects(r?.data || null);
         }).finally(() => setLoading(false));
     }, [currentOrganization]);
-
-    if (loading) <AuthLoader stepMs={1000}/>
 
     return (
         <>
@@ -32,7 +30,16 @@ export default function Projects() {
             </div>
             <div>
                 <LineComponent/>
-                <table border={1} className={"table table-striped border-border"}>
+                <div
+                    className={"grid grid-cols-[repeat(auto-fit,minmax(max(30%,250px),1fr))] gap-5 mt-2 w-full"}>
+                    {
+                        loading ?
+                            <PageLoader /> :
+                            projects?.map((project) => <ProjectCardComponent p={project}/>)
+                    }
+                </div>
+
+                {/*<table border={1} className={"table table-striped border-border"}>
                     <thead>
                     <tr>
                         <th className={"text-text"}>PROJECT</th>
@@ -43,7 +50,10 @@ export default function Projects() {
                     <tbody>
                     {
                         projects?.map((item: Project) => (
-                            <tr key={item.id}>
+                            <tr
+                                draggable
+                                onDragStart={(e)=> e.dataTransfer.setData("id", item.id.toString())}
+                                key={item.id}>
                                 <td className={"text-text"}>{item.label}{item.description}</td>
                                 <td className={"text-text"}>{item.updatedAt}</td>
                                 <td className={"text-text"}>{item.dueTo}</td>
@@ -52,7 +62,7 @@ export default function Projects() {
                     }
                     </tbody>
                 </table>
-            </div>
+           */} </div>
         </>
     )
 }
