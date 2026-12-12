@@ -3,7 +3,8 @@ package org.project_task.backend.dto;
 import java.time.Instant;
 
 public record CurrentOrganizationDTO(
-        Long id,
+        Long user_id,
+        Long org_id,
         String name,
         String role,
         Instant active_at,
