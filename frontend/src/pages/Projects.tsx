@@ -1,32 +1,49 @@
-import {useOutletContext} from "react-router-dom";
+import {Navigate, useOutletContext} from "react-router-dom";
 import type {Project, UserOrganizations} from "../types/GlobalTypes.ts";
 import {useEffect, useState} from "react";
-import axios from "axios";
 import LineComponent from "../components/layout/LineComponent.tsx";
 import ProjectCardComponent from "../components/cards/ProjectCardComponent.tsx";
 import {PageLoader} from "../components/loading/ContentLoadersComponents.tsx";
+import {useAuth} from "../hooks/UseAuth.tsx";
+import {Plus} from "lucide-react";
+import {getOrgProjectsByUser} from "../api/projectApi.ts";
 
 export default function Projects() {
+    const {user} = useAuth();
     const {currentOrganization} = useOutletContext<{ currentOrganization: UserOrganizations }>()
     const [projects, setProjects] = useState<Project[] | null>(null)
     const [loading, setLoading] = useState<boolean>(true)
 
     //fetch Projects
-
     useEffect(() => {
-        axios.post("http://localhost:5000/api/organization/projects",
-            currentOrganization
-            , {withCredentials: true}).then((r) => {
-            setProjects(r?.data || null);
-        }).finally(() => setLoading(false));
+        let active = false
+
+        if (!active) {
+            getOrgProjectsByUser(currentOrganization)
+                .then((res) => setProjects(res?.data || null))
+                .finally(() => setLoading(false));
+        }
+
+        return () => {
+            active = true;
+        }
     }, [currentOrganization]);
+
+    if (!user) return <Navigate to={"/"} replace/>
 
     return (
         <>
-            <div>
-                <p className={"text-muted text-[11px] font-mono"}>{currentOrganization.name.toUpperCase()} / 02 -
-                    PROJECTS</p>
-                <p className={"text-text text-[2.5rem] font-head"}>Projects</p>
+            <div className="flex justify-between items-center">
+                <div>
+                    <p className={"text-muted text-[11px] font-mono"}>{currentOrganization.name.toUpperCase()} / 02 -
+                        PROJECTS</p>
+                    <p className={"text-text text-[2.5rem] font-head"}>Projects</p>
+                </div>
+                <div>
+                    <button className="rounded border border-border text-on-primary flex items-center p-2 bg-primary">
+                        <Plus/>New project
+                    </button>
+                </div>
             </div>
             <div>
                 <LineComponent/>
@@ -34,7 +51,7 @@ export default function Projects() {
                     className={"grid grid-cols-[repeat(auto-fit,minmax(max(30%,250px),1fr))] gap-5 mt-2 w-full"}>
                     {
                         loading ?
-                            <PageLoader /> :
+                            <PageLoader/> :
                             projects?.map((project) => <ProjectCardComponent p={project}/>)
                     }
                 </div>
