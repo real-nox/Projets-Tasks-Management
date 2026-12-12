@@ -1,16 +1,13 @@
 package org.project_task.backend.services;
 
-import org.project_task.backend.dto.CurrentOrganizationDTO;
 import org.project_task.backend.dto.OrgDashboardDTO;
 import org.project_task.backend.dto.OrganizationResponseDTO;
 import org.project_task.backend.entities.Organization;
 import org.project_task.backend.entities.OrganizationUser;
-import org.project_task.backend.entities.Project;
 import org.project_task.backend.entities.User;
 import org.project_task.backend.entities.enums.ROLES;
 import org.project_task.backend.repositories.OrganizationRepository;
 import org.project_task.backend.repositories.OrganizationUserRepository;
-import org.project_task.backend.repositories.ProjectRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -18,22 +15,18 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class OrganizationService {
     private final OrganizationRepository organizationRepository;
     private final OrganizationUserRepository organizationUserRepository;
     private final AuthService authService;
-    private final ProjectRepository projectRepository;
 
-    public OrganizationService(OrganizationRepository organizationRepository, OrganizationUserRepository organizationUserRepository, AuthService authService, ProjectRepository projectRepository) {
+    public OrganizationService(OrganizationRepository organizationRepository, OrganizationUserRepository organizationUserRepository, AuthService authService) {
         this.organizationRepository = organizationRepository;
         this.organizationUserRepository = organizationUserRepository;
         this.authService = authService;
-        this.projectRepository = projectRepository;
     }
-
 
     public ResponseEntity<OrganizationResponseDTO> createOrganizationService(String orgName, String orgSlang, @AuthenticationPrincipal UserDetails details) {
         User current_user = authService.getUser(details);
@@ -70,6 +63,7 @@ public class OrganizationService {
         List<OrgDashboardDTO> organizationUserList = organizationUserRepository.findByUser(current_user)
                 .stream()
                 .map(r -> new OrgDashboardDTO(
+                        r.getUser().getId(),
                         r.getOrganization().getId(),
                         r.getOrganization().getName(),
                         r.getOrganization().getSlang(),
