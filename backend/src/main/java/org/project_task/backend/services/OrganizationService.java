@@ -86,31 +86,4 @@ public class OrganizationService {
         System.out.println(organizationUserList);
         return ResponseEntity.ok(organizationUserList);
     }
-
-    public ResponseEntity<?> getProjectsService(CurrentOrganizationDTO organizationDTO, @AuthenticationPrincipal UserDetails details) {
-        User user = authService.getUser(details);
-
-        if (user == null) return ResponseEntity.notFound().build();
-
-        Optional<Organization> organization = organizationRepository.findById(organizationDTO.id());
-        if (organization.isEmpty()) return  ResponseEntity.notFound().build();
-
-        Organization org = organization.get();
-
-        System.out.println(organization + " " + organizationDTO);
-        OrganizationUser orgUser = (OrganizationUser) organizationUserRepository.findByUser(user)
-                .stream()
-                .filter(ogUser -> {
-                    System.out.println(ogUser);
-                    return ogUser.getOrganization().getId().equals(organizationDTO.id());
-                })
-                .findFirst()
-                .orElse(null);
-
-        if (orgUser == null) return ResponseEntity.notFound().build();
-
-        List<Project> projects = projectRepository.findAllByOrganizationId(orgUser.getOrganization().getId());
-        System.out.println(projects + " " + orgUser);
-        return  ResponseEntity.ok(projects);
-    }
 }
