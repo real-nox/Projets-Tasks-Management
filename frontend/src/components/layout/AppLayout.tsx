@@ -11,7 +11,7 @@ export default function AppLayout() {
     const {pathname} = useLocation()
     const navigate = useNavigate()
 
-    const [organizations, setOrganizations] = useState<UserOrganizations[] | null>(null)
+    const [organizationUser, setOrganizationUser] = useState<UserOrganizations[] | null>(null)
     const [loadingInfo, setLoadingInfo] = useState<boolean>(true)
     const [error, setError] = useState<boolean>(false);
     const [attempt, setAttempt] = useState(0)
@@ -22,7 +22,7 @@ export default function AppLayout() {
 
         getOrg()
             .then((r) => {
-                if (!active) setOrganizations(r ?? [])
+                if (!active) setOrganizationUser(r ?? [])
             })
             .catch(() => setError(true))
             .finally(() => {
@@ -41,7 +41,7 @@ export default function AppLayout() {
     }
 
     //Current org
-    const currentOrganization = organizations?.find((org) => org.slang === slang)
+    const currentOrganization = organizationUser?.find((org) => org.slang === slang)
 
     const selectOrganization = useCallback((org: UserOrganizations) => {
         const section = pathname.split("/").slice(2).join("/") || "dashboard"
@@ -52,12 +52,12 @@ export default function AppLayout() {
 
     if (error) return <AuthLoader onRetry={retry} />
 
-    if (!currentOrganization) return <Navigate to={"/404"} replace/>
+    if (!currentOrganization || !organizationUser) return <Navigate to={"/404"} replace/>
 
     return (
         <div className={"bg-bg h-screen w-screen"}>
             <TopBarComponent
-                organizations={organizations}
+                organizationUser={organizationUser}
                 currentOrganizationUser={currentOrganization}
                 setCurrentOrganization={selectOrganization}/>
             <div className={"h-[92vh] w-screen flex"}>
