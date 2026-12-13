@@ -1,5 +1,5 @@
 import {Navigate, useOutletContext} from "react-router-dom";
-import type {Project, UserOrganizations} from "../types/GlobalTypes.ts";
+import type {Projects, UserOrganizations} from "../types/GlobalTypes.ts";
 import {useEffect, useState} from "react";
 import LineComponent from "../components/layout/LineComponent.tsx";
 import ProjectCardComponent from "../components/cards/ProjectCardComponent.tsx";
@@ -11,7 +11,7 @@ import {getOrgProjectsByUser} from "../api/projectApi.ts";
 export default function Projects() {
     const {user} = useAuth();
     const {currentOrganization} = useOutletContext<{ currentOrganization: UserOrganizations }>()
-    const [projects, setProjects] = useState<Project[] | null>(null)
+    const [projects, setProjects] = useState<Projects[] | null>(null)
     const [loading, setLoading] = useState<boolean>(true)
 
     //fetch Projects
@@ -56,7 +56,7 @@ export default function Projects() {
                     {
                         loading ?
                             <PageLoader/> :
-                            projects?.map((project) => <ProjectCardComponent key={project.id} p={project}/>)
+                            projects?.map((project) => <ProjectCardComponent key={project.project_id} p={project}/>)
                     }
                 </div>
 

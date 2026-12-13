@@ -2,7 +2,10 @@ package org.project_task.backend.entities;
 
 import jakarta.persistence.*;
 import lombok.Data;
+import org.hibernate.annotations.CreationTimestamp;
 import org.project_task.backend.entities.enums.ROLES;
+
+import java.time.Instant;
 
 @Entity
 @Data
@@ -24,4 +27,8 @@ public class ProjectMember {
     @Enumerated(EnumType.STRING)
     @Column(name = "role", length = Integer.MAX_VALUE)
     private ROLES role;
+
+    @CreationTimestamp
+    @Column(name = "created_at", nullable = false, updatable = false)
+    private Instant createdAt;
 }

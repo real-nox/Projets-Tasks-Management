@@ -29,14 +29,42 @@ export interface UserOrganizations {
     created_at: Date
 }
 
-export interface Project {
-    id: number
+export interface Projects {
+    project_id: number
+    org_id: number
     label: string
     description: string | null
-    organization: Organizations[]
-    createdAt: string
-    dueTo: string | null
-    updatedAt: string | null
+    due_to: string
+    created_at: string
+    updated_at: string | null
+}
+
+export interface Project {
+    project_id: number
+    label: string
+    description: string | null
+    due_to: string
+    created_at: string
+    updated_at: string | null
+    tasks: Task[] | null
+}
+
+export interface Task {
+    id: number
+    title: string
+    user_id: number
+    project_id: number
+    status: taskStatus
+    updated_at: string
+    created_at: string
+}
+
+export type taskStatus = "todo" | "ongoing" | "completed"
+
+export interface columnsTasks {
+    label: string
+    value: taskStatus,
+    color: string
 }
 
 export type status = "loading" | "error" | "anonymous" | "authenticated"

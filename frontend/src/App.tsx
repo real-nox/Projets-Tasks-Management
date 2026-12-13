@@ -10,6 +10,7 @@ import RedirectRoute from "./routes/RedirectRoute.tsx";
 import VerifyEmail from "./pages/VerifyEmail.tsx";
 import OrganizationCreated from "./components/organization/OrganizationCreated.tsx";
 import Projects from "./pages/Projects.tsx";
+import Project from "./pages/ProjectPage.tsx";
 
 function App() {
     return (
@@ -41,7 +42,7 @@ function App() {
                         <Route path='me/settings' element={<Dashboard/>}/>
 
                         { /* Projects */}
-                        <Route path='projects/:id' element={<div>wow projects</div>} />
+                        <Route path='projects/:id' element={<Project />} />
                     </Route>
                 </Route>
 

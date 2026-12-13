@@ -6,16 +6,13 @@ import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 
-import java.io.Serializable;
-
-;
+import java.io.Serializable;;
 
 @Getter
 @Setter
 @EqualsAndHashCode
 @Embeddable
 public class ProjectMemberId implements Serializable {
-    private static final long serialVersionUID = 6225104137000870674L;
     @Column(name = "user_id", nullable = false)
     private Long userId;
 
@@ -23,4 +20,12 @@ public class ProjectMemberId implements Serializable {
     private Long projectId;
 
 
+    public ProjectMemberId(Long projectId, Long userId) {
+        this.projectId = projectId;
+        this.userId = userId;
+    }
+
+    public ProjectMemberId() {
+
+    }
 }

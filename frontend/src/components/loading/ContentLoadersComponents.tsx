@@ -54,3 +54,24 @@ export function TableSkeleton({ rows = 3 }: { rows?: number }) {
         </div>
     );
 }
+
+export function HeaderSkeleton() {
+    return (
+        <div className="grid gap-2 pb-2" aria-hidden="true">
+            <div className="sk__bar" style={{width: "12rem"}}/>
+            <div className="sk__bar" style={{width: "20rem", height: "2rem"}}/>
+            <div className="sk__bar" style={{width: "28rem", maxWidth: "100%"}}/>
+            <div className="sk__bar" style={{width: "6rem"}}/>
+        </div>
+    );
+}
+
+export function CardSkeleton() {
+    return (
+        <div className="grid gap-2 rounded border border-border bg-surface p-5" aria-hidden="true">
+            <div className="sk__bar" style={{width: "30%"}}/>
+            <div className="sk__bar" style={{width: "70%"}}/>
+            <div className="sk__bar" style={{width: "50%"}}/>
+        </div>
+    );
+}

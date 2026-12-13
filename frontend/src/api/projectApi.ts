@@ -5,3 +5,6 @@ const projectsApi = axios.create({baseURL: "http://localhost:5000/api/organizati
 
 export const getOrgProjectsByUser = async (organizationUser: UserOrganizations) =>
     await projectsApi.post("/", organizationUser)
+
+export const getProjectById = async (id: number,) =>
+    await projectsApi.post(`/${id}`)

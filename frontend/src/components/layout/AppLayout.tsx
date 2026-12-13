@@ -45,12 +45,14 @@ export default function AppLayout() {
 
     const selectOrganization = useCallback((org: UserOrganizations) => {
         const section = pathname.split("/").slice(2).join("/") || "dashboard"
-        navigate(`/${org.slang}/${section}`)
+        if (section.includes("projects/"))
+            return navigate(`/${org.slang}/dashboard`)
+        return navigate(`/${org.slang}/${section}`)
     }, [pathname, navigate])
 
     if (loadingInfo) return <AuthLoader/>
 
-    if (error) return <AuthLoader onRetry={retry} />
+    if (error) return <AuthLoader onRetry={retry}/>
 
     if (!currentOrganization || !organizationUser) return <Navigate to={"/404"} replace/>
 
