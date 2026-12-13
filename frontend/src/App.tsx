@@ -9,8 +9,9 @@ import {ThemeProvider} from "./context/ThemeContext.tsx";
 import RedirectRoute from "./routes/RedirectRoute.tsx";
 import VerifyEmail from "./pages/VerifyEmail.tsx";
 import OrganizationCreated from "./components/organization/OrganizationCreated.tsx";
-import Projects from "./pages/Projects.tsx";
 import Project from "./pages/ProjectPage.tsx";
+import {Tasks} from "./pages/Tasks.tsx";
+import Projects from "./pages/Projects.tsx";
 
 function App() {
     return (
@@ -34,7 +35,7 @@ function App() {
                     <Route path='/:slang' element={<AppLayout/>}>
                         <Route index path="dashboard" element={<Dashboard/>}/>
                         <Route path='projects' element={<Projects/>}/>
-                        <Route path='tasks' element={<Dashboard/>}/>
+                        <Route path='tasks' element={<Tasks/>}/>
                         <Route path='notifications' element={<Dashboard/>}/>
                         <Route path='team' element={<Dashboard/>}/>
                         <Route path='organization' element={<Dashboard/>}/>
