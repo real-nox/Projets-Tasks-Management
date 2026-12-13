@@ -40,9 +40,13 @@ export default function Projects() {
                     <p className={"text-text text-[2.5rem] font-head"}>Projects</p>
                 </div>
                 <div>
-                    <button className="rounded border border-border text-on-primary flex items-center p-2 bg-primary">
-                        <Plus/>New project
-                    </button>
+                    {
+                        (currentOrganization.role.toLowerCase() === "owner" || currentOrganization.role === "admin") &&
+                        <button
+                            className="rounded border border-border text-on-primary flex items-center p-2 bg-primary">
+                            <Plus/>New project
+                        </button>
+                    }
                 </div>
             </div>
             <div>
