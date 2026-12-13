@@ -3,13 +3,12 @@ import {NavLink, useParams} from "react-router-dom";
 import {Bell, BriefcaseBusiness, Building, ClipboardCheck, HomeIcon, Settings, UserGroup} from "lucide-react";
 import LineComponent from "./LineComponent.tsx";
 
-export default function LeftBarComponent({ currentOrganization }: {currentOrganization: UserOrganizations}) {
+export default function LeftBarComponent({currentOrganization}: { currentOrganization: UserOrganizations }) {
     const {slang} = useParams<{ slang: string }>();
 
     const role: Role = currentOrganization?.role.toLowerCase() as "owner" | "admin" | "manager" | "employee" ?? "employee"
 
-    console.log(role)
-        const RoleOption: listBarOptions[] = [
+    const RoleOption: listBarOptions[] = [
         {
             id: "overview",
             label: "Overview",
@@ -39,7 +38,13 @@ export default function LeftBarComponent({ currentOrganization }: {currentOrgani
             roles: ["employee", "admin", "manager", "owner"]
         },
         {id: "manager", label: "Team", to: `/${slang}/team`, icon: <UserGroup/>, roles: ["manager", "admin", "owner"]},
-        {id: "owner", label: "Organization", icon: <Building/>, to: `/${slang}/organization/settings`, roles: ["owner"]},
+        {
+            id: "owner",
+            label: "Organization",
+            icon: <Building/>,
+            to: `/${slang}/organization/settings`,
+            roles: ["owner"]
+        },
     ]
 
     return (
